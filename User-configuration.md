@@ -46,3 +46,11 @@ Clicking on `About This Service` in the footer or accessing `/access-structures-
 # Associated Structure Links Configuration
 
 On-Site WebCSD can be configured to display links associated with a structure, e.g DOI links or File links. To do this you will need a CSV file containing structures with their associated data and any files you may want to download. The CSV file belongs in `webcsdbackend` and is configured in the `environment` section. Any related files belong to `webcsd` where the location is configured in the `volumes` section. It is important to note that any file links set up in the CSV file, must point to the correct location of these files, otherwise the file will not download when the link is clicked.
+
+# Turning off the user access control
+
+If you want to turn off the User Access Control and don't want users to register and sign in then include the `docker-compose.disable-user-access.yml` file in the startup command:
+
+```
+docker-compose -f docker-compose.yml -f docker-compose.disable-user-access.yml up -d
+```
