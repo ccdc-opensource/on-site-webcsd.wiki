@@ -12,6 +12,12 @@ This release will be only available online, if this is a problem please contact 
 
 # Troubleshooting
 
+## How can I check which version of the images I am currently running?
+
+```sh
+docker-compose images
+```
+
 ## Rollback in case of Update failure
 
 If an update fails and you need to revert to the previous working version, follow the instructions in the [Updates](#updates) section with the `<specific release tag>` set to the previous version.
