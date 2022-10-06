@@ -77,7 +77,7 @@ docker-compose -f docker-compose.yml -f docker-compose.db-config.yml -f docker-c
 
 Please note that process will need to be repeated to copy further updates to your local repository.
 
-## Kubernetes support
+# Kubernetes support
 
 If you wish to run WebCSD in a Kubernetes environment you can use the `Kompose` tool. Kompose takes Docker Compose files and translates them into Kubernetes resources. More information can be found here:
 
@@ -87,7 +87,7 @@ Website: https://kompose.io/
 
 There are a few steps that you will need to follow, to complete your implementation.
 
-#### 1. Create a pull secret
+**1. Create a pull secret**
 
 ```
 kubectl create secret docker-registry pullsecret --docker-server=ccdcrepository.azurecr.io --docker-username=<your-token-name> --docker-password=<token-password> --docker-email=<your-email>
@@ -95,13 +95,13 @@ kubectl create secret docker-registry pullsecret --docker-server=ccdcrepository.
 
 Where `pullsecret` is the name given to the pull secret referenced in the docker-compose file. If you choose a different name, you will need to update the `kompose.image-pull-secret` label in the `x-labels` section at the top of the docker-compose file.
 
-#### 2. Replace all ${XXX_YYY} variables in the docker-compose file with their actual values
+**2. Replace all ${XXX_YYY} variables in the docker-compose file with their actual values**
 
 - ${CSD_DB_PASSWORD}
 - ${CSD_CACHE_PASSWORD}
 - ${CCDC_LICENSING_CONFIGURATION}
 
-#### 3. Run the `Kompose` tool to convert docker-compose files
+**3. Run the `Kompose` tool to convert docker-compose files**
 
 ```
 kompose -f docker-compose.yml [-f docker-mycustomisations.yml] convert
@@ -109,7 +109,7 @@ kompose -f docker-compose.yml [-f docker-mycustomisations.yml] convert
 
 This should output a bunch of yaml files defining all the kubernetes resources.
 
-#### 4. Start everything up
+**4. Start everything up**
 
 ```
 kubectl apply -f .
@@ -123,7 +123,7 @@ kubectl get all
 
 At this point you should be able to navigate to the site's home page and searching the CSD should return results. To get all your in-house and supporting data into the pods, carry on to the next step.
 
-#### 5. Copy all your required files to the relevant pods.
+**5. Copy all your required files to the relevant pods.**
 
 To get a list the pods, as you will need their names:
 
