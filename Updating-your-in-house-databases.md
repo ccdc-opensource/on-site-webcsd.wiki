@@ -3,10 +3,5 @@ To update an existing database, first check the location of the database that yo
 ```sh
 docker-compose down
 
-#Use one of the following two commands depending on if you have in-house database configuration
-#Use this command if you have no in-house database configuration
-docker-compose up -d
-
-#Use this command if you have in-house database configuration
 docker-compose -f docker-compose.yml -f docker-compose.db-config.yml up -d
 ```
