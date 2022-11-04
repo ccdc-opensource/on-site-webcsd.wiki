@@ -31,24 +31,24 @@ If you want to store the docker images in your own repository follow the below s
 2. Run the below command to download the docker images
 
 ```
-"Docker-compose pull"
+docker-compose pull
 ```
 
 3. For each docker image run "docker tag <oldrepo/service:version> <newrepo/service:version>"
    e.g.
 
 ```
-"Docker tag ccdcrepository.azurecr.io/webcsd:0.1.6  my.internal.registry/webcsd:0.1.6"
+docker tag ccdcrepository.azurecr.io/webcsd:0.1.6  my.internal.registry/webcsd:0.1.6
 ```
 
 4. Run "docker push <newrepo/service:version>"
    e.g.
 
 ```
-"docker push my.internal.registry/webcsd:0.1.6"
+docker push my.internal.registry/webcsd:0.1.6
 ```
 
-5. Create a new docker-compose file to keep your image overrides seperate and avoid them being reverted in updates e.g. "docker-compose.service-config.yml".
+5. Create a new docker-compose file to keep your image overrides separate and avoid them being reverted in updates e.g. "docker-compose.service-config.yml".
    The file will need to contain the new image location for each service copied into a new location.
    e.g.
 
@@ -81,7 +81,7 @@ Please note that process will need to be repeated to copy further updates to you
 
 Kubernetes will not be a supported platform however we have provided instructions on what to do to use it.
 
-If you wish to run WebCSD in a Kubernetes environment you can use the `Kompose` tool. Kompose takes Docker Compose files and translates them into Kubernetes resources. More information can be found here:
+If you wish to run WebCSD in a Kubernetes environment you can use the `kompose` tool. Kompose takes Docker Compose files and translates them into Kubernetes resources. More information can be found here:
 
 Github: https://github.com/kubernetes/kompose
 
@@ -103,7 +103,7 @@ Where `pullsecret` is the name given to the pull secret referenced in the docker
 - ${CSD_CACHE_PASSWORD}
 - ${CCDC_LICENSING_CONFIGURATION}
 
-**3. Run the `Kompose` tool to convert docker-compose files**
+**3. Run the `kompose` tool to convert docker-compose files**
 
 ```
 kompose -f docker-compose.yml [-f docker-mycustomisations.yml] convert
@@ -127,7 +127,7 @@ At this point you should be able to navigate to the site's home page and searchi
 
 **5. Copy all your required files to the relevant pods.**
 
-To get a list the pods, as you will need their names:
+To get a list of the pods, as you will need their names:
 
 ```
 kubectl get pods
