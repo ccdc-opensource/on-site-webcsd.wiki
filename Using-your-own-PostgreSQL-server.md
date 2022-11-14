@@ -1,7 +1,7 @@
 ## Creating the backup
 
 ### Start temp database server as temp_database
-`docker run --name temp_database --env POSTGRES_PASSWORD=Pass@word1 -d ccdcrepository.azurecr.io/csd-database:2022.1.0.alpha4`
+`docker run --name temp_database --env POSTGRES_PASSWORD=Pass@word1 -d ccdcrepository.azurecr.io/csd-database:2022.1.0.alpha5`
 
 ### Backup database from temp database server 
 
