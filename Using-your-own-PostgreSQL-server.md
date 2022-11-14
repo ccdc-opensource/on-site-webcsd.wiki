@@ -19,37 +19,38 @@
 
 ## Add docker-compose.custom_db.yml override file and add
 
+Replace all variables in <<>> with your own
+ 
 ```yaml
 version: "3.6"
 
 services:
   ccdc-csd-substructuresearch:
     environment:
-      - StructureSearchReadConnection=Server=database-server;Port=5432;Database=csd-database;User Id=postgres;Password=${CSD_DB_PASSWORD};SearchPath=substructure
+      - StructureSearchReadConnection=Server=<<database-server>>;Port=5432;Database=<<database>>;User Id=<<username>>;Password=<<password>>;SearchPath=substructure
  
   ccdc-csd-deposition:
     environment:
-      - CsdDepositionReadConnection=Server=database-server;Port=5432;Database=csd-database;User Id=postgres;Password=${CSD_DB_PASSWORD};SearchPath=csd_schema
+      - CsdDepositionReadConnection=Server=<<database-server>>;Port=5432;Database=<<database>>;User Id=<<username>>;Password=<<password>>;SearchPath=csd_schema
 
   ccdc-csd-textnumericsearch:
     environment:
-      - CsdReadConnection=Server=database-server;Port=5432;Database=csd-database;User Id=postgres;Password=${CSD_DB_PASSWORD};SearchPath=csd_schema
+      - CsdReadConnection=Server=<<database-server>>;Port=5432;Database=<<database>>;User Id=<<username>>;Password=<<password>>;SearchPath=csd_schema
 
   csd-request-entry:
     environment:
-      - RequestEntryCsdReadConnection=Server=database-server;Port=5432;Database=csd-database;User Id=postgres;Password=${CSD_DB_PASSWORD};SearchPath=csd_schema
+      - RequestEntryCsdReadConnection=Server=<<database-server>>;Port=5432;Database=<<database>>;User Id=<<username>>;Password=<<password>>;SearchPath=csd_schema
 
   ccdc-csd-formulasearch:
     environment:
-      - FormulaSearchReadConnection=Server=database-server;Port=5432;Database=csd-database;User Id=postgres;Password=${CSD_DB_PASSWORD};SearchPath=formula
+      - FormulaSearchReadConnection=Server=<<database-server>>;Port=5432;Database=<<database>>;User Id=<<username>>;Password=<<password>>;SearchPath=formula
 
   ccdc-csd-unitcellsearch:
     environment:
-      - UnitCellSearchReadConnection=Server=database-server;Port=5432;Database=csd-database;User Id=postgres;Password=${CSD_DB_PASSWORD};SearchPath=unitcell
-	  
+      - UnitCellSearchReadConnection=Server=<<database-server>>;Port=5432;Database=<<database>>;User Id=<<username>>;Password=<<password>>;SearchPath=unitcell
+
   ccdc-csd-similaritysearch:
     environment:
-      - StructureSimilaritySearchReadConnection=Server=database-server;Port=5432;Database=csd-database;User Id=postgres;Password=${CSD_DB_PASSWORD};SearchPath=similarity
+      - StructureSimilaritySearchReadConnection=Server=<<database-server>>;Port=5432;Database=<<database>>;User Id=<<username>>;Password=<<password>>;SearchPath=similarity
 ```
-
 
