@@ -38,7 +38,7 @@ docker-compose ps
 
 For more information see the Docker documentation: https://docs.docker.com/engine/reference/commandline/logs/
 
-##Unable to download current entry as cif or pdb file if CSD database is selected
+## Unable to download current entry as cif or pdb file if CSD database is selected
 
 This is an issue in version 1.0.0. 
 
