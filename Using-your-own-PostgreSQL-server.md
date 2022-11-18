@@ -1,6 +1,13 @@
 ## Creating the backup
 
 ### Start temp database server as temp_database
+
+POSTGRES_PASSWORD can be set to any value - we include Pass@word1 here as an example value. The database image to be used will be specified in the docker-compose.yml file under the database-server section. Substitute 'database_image' for the latest value in the command below.
+
+`docker run --name temp_database --env POSTGRES_PASSWORD=Pass@word1 -d database_image`
+
+For example:
+
 `docker run --name temp_database --env POSTGRES_PASSWORD=Pass@word1 -d ccdcrepository.azurecr.io/csd-database:2022.1.0.alpha5`
 
 ### Backup database from temp database server 
