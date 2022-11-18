@@ -55,3 +55,4 @@ services:
       - StructureSimilaritySearchReadConnection=Server=<<database-server>>;Port=5432;Database=<<database>>;User Id=<<username>>;Password=<<password>>;SearchPath=similarity
 ```
 
+When starting the webcsd servers, include docker-compose.custom_db.yml in your startup command.
