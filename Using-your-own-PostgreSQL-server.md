@@ -16,6 +16,7 @@
 
 `pg_restore -C -d <<database name>> < db.dump`
 
+If you are unable to perform a database backup as described above, please contact support@ccdc.cam.ac.uk for assistance.
 
 ## Add docker-compose.custom_db.yml override file and add
 
