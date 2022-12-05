@@ -44,5 +44,10 @@ This is an issue in version 1.0.0.
 
 You will still be able to download current entry as cif or pdb for in-house structures, providing the CSD Database is not selected when performing the search.
 
+## While the docker login command works I am unable to pull docker images and receive an error
 
+If you receive an error like
 
+`ERROR: pull access denied for //ccdcrepository.azurecr.io/onsite/csd-database, repository does not exist or may require 'docker login': denied: requested access to the resource is denied"`
+
+but the docker login command was successful then it is likely that you are using the _main_ branch rather than a _release_. Please ensure you use the latest official release from https://github.com/ccdc-opensource/on-site-webcsd/releases.
