@@ -12,7 +12,7 @@ This release will be only available online, if this is a problem please contact 
 
 # Licensing Options
 
-As detailed in the main readme, the environment variable CCDC_LICENSING_CONFIGURATION needs to be set in the .env file. For best performance we recommend that this is set use our standard node-locked licensing using this format (where 123456-123456-123456-123456-123456-123456 should be your node-locked licence activation key):
+As detailed in the main readme, the environment variable CCDC_LICENSING_CONFIGURATION needs to be set in the .env file. For best performance we recommend that this is set to use our standard node-locked licensing using this format (where 123456-123456-123456-123456-123456-123456 should be your node-locked licence activation key):
 
 CCDC_LICENSING_CONFIGURATION=la-code;123456-123456-123456-123456-123456-123456;
 
