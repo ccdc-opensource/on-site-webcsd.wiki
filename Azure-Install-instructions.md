@@ -1,47 +1,100 @@
-Ensure you have the Azure CLI installed (https://learn.microsoft.com/en-us/cli/azure/install-azure-cli)
+# WebCSD Cloud installation
+
+## Azure - pre-requisites
+
 Settle on a region you want to host everything on, the following steps should all be created in the same region. E.g. ‘UK South’.
-Ensure you have a subscription: https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/create-subscription
 
-Ensure you have a resource group, otherwise create one:
-https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal
+• Ensure you have the Azure CLI installed - [instructions](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli).
 
-create redis server:
-•	Azure Cache for Redis
-•	Create
-•	Choose subscription
-•	Choose resource group
-•	Enter a DNS name eg ‘webcsd’
-•	Location of the resource group
-•	Cache type – subject to pricing, basic C0 is cheapest 250MB, no SLA)
-•	Next: Networking
-•	Public Endpoint
-•	Review + Create (will take some time)
+• Ensure you have a subscription - [instructions](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/create-subscription).
 
-create database:
-•	Azure Database for PostgreSQL flexible servers
-•	Create
-•	Choose subscription
-•	Choose resource group
-•	Enter a DNS name eg ‘webcsd-db’
-•	Region of the resource group
-•	PostgresSQL version: 14
-•	Workload type: Development (you can edit the compute+storage)
-•	Authentication method: PostgreSQL authentication only
-•	Admin username: postgres
-•	Password: a secure string, please keep note of this it will become the environment variable: CSD_DB_PASSWORD
-•	Confirm password once more
-•	Next: Networking
-•	Connectivity method: Public access
-•	For Firewall Rules, ensure you have ‘Allow public access from any Azure service within Azure to this server’ and you can add your public IP address into the firewall to connect to it externally
-•	Review + create (will take some time)
-edit the json file to apply under parameters:
-CCDC_LICENSING_CONFIGURATION
-OrderedCachePassword
-CSD_DB_PASSWORD
-repo_token
-location e.g. uksouth
-edit the json file to apply under variables to edit all the webcsd images and tag versions
-please note that the deployment is limited to 4 CPU cores and 16gb ram which is very minimal. The CPU and RAM designations in the JSON file have been split up so that all the total resources are used up optimally. If you want to remove some services or add in for example a redis container then you will have to update the values: "memoryInGB:" & “cpu:” ensuring you comply with this regional limit for the container group.
+• Ensure you have a resource group - [instructions](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal)
+
+## Create a Redis server
+
+Log into the Azure portal and navigate to the following:
+
+a.	Azure Cache for Redis
+
+b.	Create
+
+c.	Choose subscription
+
+d.	Choose resource group
+
+e.	Enter a DNS name eg ‘webcsd’
+
+f.	Location of the resource group
+
+g.	Cache type – subject to pricing, basic C0 is cheapest 250MB, no SLA)
+
+h.	Next: Networking
+
+i.	Public Endpoint
+
+j.	Review + Create (will take some time)
+
+## Create a Database server
+
+Log into the Azure portal and navigate to the following:
+
+a.	Azure Database for PostgreSQL flexible servers
+
+b.	Create
+
+c.	Choose subscription
+
+d.	Choose resource group
+
+e.	Enter a DNS name eg ‘webcsd-db’
+
+f.	Region of the resource group
+
+g.	PostgresSQL version: 14 (latest)
+
+h.	Workload type: Development (you can edit the compute+storage)
+
+i.	Authentication method: PostgreSQL authentication only
+
+j.	Admin username: postgres
+
+k.	Password: a secure string, please keep note of this it will become the environment variable: `<CSD_DB_PASSWORD>`
+
+l.	Confirm password once more
+
+m.	Next: Networking
+
+n.	Connectivity method: Public access
+
+o.	For Firewall Rules, ensure you have ‘Allow public access from any Azure service within Azure to this server’ and you can add your public IP address into the firewall to connect to it externally
+
+p.	Review + create (will take some time)
+
+
+## Edit the JSON file to apply under parameters:
+Edit the json file to apply under the parameters section to fill in the below which need to be replaced.
+
+The variables section denotes all the webcsd images locations and tag versions.
+
+```
+<CCDC_LICENSING_CONFIGURATION> = The CCDC license serial
+
+<CSD_CACHE_PASSWORD> = Any password of your choice (needed to connect to redis)
+
+<CSD_DB_PASSWORD> = The password assigned when creating the database
+
+<PRIVATE_REPO_USER> = username of token needed to access the image on the private repository
+
+<PRIVATE_REPO_PASS> = Password of token needed to access the image on the private repository
+
+<LOCATION> = Location of your resource group e.g. uksouth
+
+<CONTAINERGROUP_NAME> = Assign a name for the container group of your choice
+```
+
+Please note that the deployment is limited to 4 CPU cores and 16GB ram which is very minimal.
+
+The CPU and RAM designations in the JSON file have been split up so that all the total resources are used up optimally. If you want to remove some services or add in for example a redis container then you will have to update the values: "memoryInGB:" & “cpu:” ensuring you comply with this regional limit for the container group.
 
 Download the web-csd.json and save it to an appropriate location, wow open a terminal of choice and enter the following:
 az login
