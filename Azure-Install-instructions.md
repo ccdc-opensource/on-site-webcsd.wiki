@@ -14,7 +14,7 @@ Settle on a region you want to host everything on, the following steps should al
 
 Log into the Azure portal and navigate to the following:
 
-a.	Azure Cache for Redis
+a.	`Azure Cache for Redis`
 
 b.	`Create`
 
@@ -34,11 +34,13 @@ i.	`Public Endpoint`
 
 j.	`Review + Create` (will take some time to provision)
 
+k.	Navigate to the redis cache under `Azure Cache for Redis` and select access keys to gather an access key which will be used for the `<CSD_CACHE_PASSWORD>` later on
+
 ## Create a Database server
 
 Log into the Azure portal and navigate to the following:
 
-a.	Azure Database for PostgreSQL flexible servers
+a.	`Azure Database for PostgreSQL flexible servers`
 
 b.	`Create`
 
@@ -80,8 +82,8 @@ The variables section denotes all the webcsd images locations and tag versions.
 <CCDC_LICENSING_CONFIGURATION> = The CCDC license serial
 example: la-code;123456-123456-123456-123456-123456-123456;:la-code;123456-123456-123456-123456-123456-123456;
 
-<CSD_CACHE_PASSWORD> = Any password of your choice (needed to connect to redis)
-example: saux=Ny^G5L6NT4H!
+<CSD_CACHE_PASSWORD> = The generated access key from the redis cache
+example: lwifj0bcYDbigWv7UwxbmBjyTuXFZAstMAzCaJjWIr0=
 
 <CSD_DB_PASSWORD> = The password assigned when creating the database
 example: X2%Z#\\[?nDE6RmgCg(1$HzMP
