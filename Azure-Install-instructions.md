@@ -48,7 +48,7 @@ c.	Choose the same subscription
 
 d.	Choose the same resource group
 
-e.	Enter a DNS name eg `webcsd-db`
+e.	Enter a DNS name e.g. `webcsd-db` which will then make the full database server name in this example `webcsd-db.postgres.database.azure.com` which will be used as `<CSD_DB_SERVER>` in the deployment template
 
 f.	Region of the resource group - ensure it is the same
 
@@ -58,9 +58,9 @@ h.	`Workload type: Development` (here you can customise the compute & storage re
 
 i.	`Authentication method: PostgreSQL authentication only`
 
-j.	`Admin username: postgres`
+j.	Assign an appropriate `Admin username:`, the default is usually `postgres`, this will replace `<CSD_DB_USER>` in the deployment template
 
-k.	`Password`: a secure string, please keep note of this as it will become the environment variable: `<CSD_DB_PASSWORD>`
+k.	`Password`: a secure string, this will replace `<CSD_DB_PASSWORD>` in the deployment template
 
 l.	Confirm the password once more
 
@@ -79,6 +79,9 @@ Edit the JSON file to apply under the parameters section to fill in the below wh
 The variables section denotes all the webcsd images locations and tag versions.
 
 ```
+<CONTAINERGROUP_NAME> = Assign a name for the container group of your choice
+example: web-csd
+
 <CCDC_LICENSING_CONFIGURATION> = The CCDC license serial
 example: la-code;123456-123456-123456-123456-123456-123456;:la-code;123456-123456-123456-123456-123456-123456;
 
@@ -87,6 +90,15 @@ example: lwifj0bcYDbigWv7UwxbmBjyTuXFZAstMAzCaJjWIr0=
 
 <CSD_DB_PASSWORD> = The password assigned when creating the database
 example: X2%Z#\\[?nDE6RmgCg(1$HzMP
+
+<CSD_DB_USER> = The username assigned when creating the database
+example: postgres
+
+<CSD_DB_SERVER> = The full server name concatenating your server name with .postgres.database.azure.com
+example: db_webcsd.postgres.database.azure.com
+
+<CSD_DB_PORT> = The port of the postgres server, this is always usually 5432 and can be confirmed on the connection strings page for the database
+example: 5432
 
 <PRIVATE_REPO_USER> = username of token needed to access the image on the private repository
 example: csd-token
@@ -97,8 +109,6 @@ example: JkWyXuVZIialulgpqScX6kXgz+FuRKDh5axUNXKAU1+ACTTWRyBE
 <LOCATION> = Location of your resource group
 example: uksouth
 
-<CONTAINERGROUP_NAME> = Assign a name for the container group of your choice
-example: web-csd
 
 ```
 
