@@ -1,4 +1,4 @@
-# WebCSD Cloud installation
+# WebCSD Cloud installation (experimental)
 
 ## Azure - Pre-Requisites
 
