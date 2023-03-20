@@ -5,7 +5,7 @@ This section details a number of customisations you can make to WebCSD. In order
 Replace the standard "CCDC On-Site WebCSD" logo at the top right of the page, with your own company logo, by adding the following to the `webcsd` volumes section of your own docker-compose file.
 
 ```
-- /path/to/logo/<CompanyLogo.png>:/app/wwwroot/images/On-Site-logo.png
+- /path/to/logo/<CompanyLogo.png>:/app/wwwroot/images/OnSite-logo.png
 ```
 
 As there is no height or width specified when displaying this image, please ensure the replacement is of a reasonable size, to integrate with the layout of the page. For example, the CCDC logo, at the top left of the page, is 142 x 50 pixels.
@@ -45,7 +45,24 @@ Clicking on `About This Service` in the footer or accessing `/access-structures-
 
 # Associated Structure Links Configuration
 
-On-Site WebCSD can be configured to display links associated with a structure, e.g DOI links or File links. To do this you will need a CSV file containing structures with their associated data and any files you may want to download. The CSV file belongs in `webcsdbackend` and is configured in the `environment` section. Any related files belong to `webcsd` where the location is configured in the `volumes` section. It is important to note that any file links set up in the CSV file, must point to the correct location of these files, otherwise the file will not download when the link is clicked.
+On-Site WebCSD can be configured to display links associated with a structure, e.g DOI links or File links. To do this you will need a CSV file containing structures with their associated data and any files you may want to download. The CSV file belongs in `webcsdbackend` and is configured in the `environment` section. Any related files belong to `webcsd` where the location is configured in the `volumes` section. The related files can be stored within a folder structure. It is important to note that any file links set up in the CSV file, must point to the correct location of these files, otherwise the file will not download when the link is clicked. For example, given the folder structure:
+
+```
+\structure-files
+  \structure1
+    \rawfiles
+      myfile.raw
+    \xyefiles
+      myfile.xye
+```
+
+In the CSV file, the above would be referenced by:
+
+```
+Identifier,Key,Value
+STRUCT01,StructureLink,/structure-files/structure1/rawfiles/myfile.raw
+STRUCT01,StructureLink,/structure-files/structure1/xyefiles/myfile.raw
+```
 
 # Turning off the user access control
 
