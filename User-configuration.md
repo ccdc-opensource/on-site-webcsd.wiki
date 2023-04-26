@@ -12,7 +12,7 @@ As there is no height or width specified when displaying this image, please ensu
 
 # Changing the Identifier text
 
-Change the label used for entry identifiers in the search results list, by adding the following settings to the `webcsd` enironment section of your own docker-compose file.
+Change the label used for entry identifiers in the search results list, by adding the following settings to the `webcsd` environment section of your own docker-compose file.
 
 ```
 - Customisations__Identifier__Full=<Identifier text>
@@ -43,6 +43,15 @@ Clicking on `About This Service` in the footer or accessing `/access-structures-
 
 **PLEASE NOTE:** The content of these pages is rendered by the site as is, without encoding or validation. Any embedded scripts in HomeHeader.html or Information.html will run. It is the site administrator's responsibility to ensure that these pages are properly secured.
 
+
+# Turning off the user access control
+
+If you want to turn off the User Access Control and don't want users to register and sign in then include the `docker-compose.disable-user-access.yml` file in the startup command:
+
+```
+docker-compose -f docker-compose.yml -f docker-compose.disable-user-access.yml up -d
+```
+
 # Associated Structure Links Configuration
 
 On-Site WebCSD can be configured to display links associated with a structure, e.g DOI links or File links. To do this you will need a CSV file containing structures with their associated data and any files you may want to download. The CSV file belongs in `webcsdbackend` and is configured in the `environment` section. Any related files belong to `webcsd` where the location is configured in the `volumes` section. The related files can be stored within a folder structure. It is important to note that any file links set up in the CSV file, must point to the correct location of these files, otherwise the file will not download when the link is clicked. For example, given the folder structure:
@@ -64,10 +73,35 @@ STRUCT01,StructureLink,/structure-files/structure1/rawfiles/myfile.raw
 STRUCT01,StructureLink,/structure-files/structure1/xyefiles/myfile.raw
 ```
 
-# Turning off the user access control
+## Customising The Header
 
-If you want to turn off the User Access Control and don't want users to register and sign in then include the `docker-compose.disable-user-access.yml` file in the startup command:
+The structure links are displayed when viewing a structure. By default these are shown in a box labelled 'File Locations'. To change this for your installation, add the following setting to the webcsd environment section of your own docker-compose file:
 
 ```
-docker-compose -f docker-compose.yml -f docker-compose.disable-user-access.yml up -d
+- Customisations__StructureLinksTitle=<title text>
+```
+
+## Only enable Structure Links for a specific role
+
+If you have User Access Control enabled. You can enable structure links downloads just for specific users, using a new Role that is automatically created.
+
+When enabled, users will only be able to download structure links if they have been specifically assigned the `StructureLinks` role. If they have not been given access, the buttons will be greyed out and a message appears on hover.
+
+Structure links will be **enabled** in the following circumstances:
+ - User Access Control is disabled
+ - Structure links role checking is disabled
+ - Structure links role checking is enabled and the users has the `StructureLinks` role
+
+Structure links role checking is disabled by default. To enable this for your installation, add the following setting to the webcsd environment section of your own docker-compose file:
+
+```
+- Customisations__StructureLinksDisableByRole=true
+```
+
+## Change the message displayed if Structure Links are disabled for a user
+
+If Structure links role checking is enabled, when a user does not have the required role, a message will display when attempting to click a download button. This message is customisable, to change it, add the following setting to the webcsd environment section of your own docker-compose file:
+
+```
+- Customisations__StructureLinksDisabledText=<message text>
 ```
