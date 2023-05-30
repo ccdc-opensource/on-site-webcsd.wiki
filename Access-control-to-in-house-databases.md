@@ -64,4 +64,22 @@ Copy the generated Credentials and/or download the generated JSON file which inc
 
 # Using single sign-on in On-Site WebCSD
 
+## For Existing Users
+
+Users who already have a local account would need to first link their local account to their third party account (Microsoft, Google, etc.) in their profile before using the sign-in button on the login page. This is necessary to avoid changes in user roles and permissions or loss of user’s data. 
+
+First, sign in with your local account.
+
+Navigate to the Profile page
+
+Select External Logins
+
+Select the configured SSO provider (Microsoft, Google, etc.) to link your local account. You’ll be redirected to the provider’s page for sign in and authorisation.
+
+If login succeeds, you’ll be redirected back to the application and be notified that the accounts have been linked successfully.
+
+![image](https://github.com/ccdc-opensource/on-site-webcsd/assets/84066349/cc829f73-03cc-49f8-83bb-fe7030018540)
+
+Info:  This process is only required on first login with SSO. Subsequent logins can be done straight away from the login page by clicking on the Continue with <SSO Provider>
+
 # Form based registration
