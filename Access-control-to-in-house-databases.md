@@ -1,8 +1,16 @@
+# Overview
+
 To create accounts users have two options
 1. Using single sign-on which is available in release version 2.0.0.
 2. Using form based registration.
 
 **Administrators can do a bulk user creation or update.**
+
+The first user to register will be set as the admin, there is no limit on the number of admin accounts.
+
+The admin accounts will have access to the user admin section in the account dropdown in the top right of On-Site WebCSD.
+
+From the user admin sections, you can manage users, roles and view the databases in On-Site WebCSD.
 
 Below are instructions for setting up single sign-on using various providers, how to use single sign-on in On-Site WebCSD and how to create and link accounts using single sign-on.
 
@@ -179,10 +187,6 @@ Your site admin, based on company policy, may decide to restrict users to sign i
 
 **Administrators can setup user accounts in bulk so that users do not have to do this individually.**
 
-To create accounts, users need to register for an account and them confirm their account. 
+To create accounts, users need to register for an account if an admin has not created it using the bulk creation process.
 
-The first user to register will be set as the admin, there is no limit on the number of admin accounts.
-
-The admin accounts will have access to the user admin section in the account dropdown in the top right of On-Site WebCSD.
-
-From the user admin sections, you can manage users, roles and view the databases in On-Site WebCSD.
+Users can then log in and access databases based on their roles.
