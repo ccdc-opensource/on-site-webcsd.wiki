@@ -68,9 +68,6 @@ Before proceeding with this section, you must have obtained the required credent
 
 Update the  environment  section of the docker-compose.enable-sso.yml  file with the credentials.
 
-
-...
-
 services:
   webcsd:
     environment:      
@@ -87,6 +84,8 @@ services:
 
   2. Finally, include the  docker-compose.enable-sso.yml in the start-up command
   docker-compose -f docker-compose.yml -f docker-compose.enable-sso.yml up -d
+
+***
 
 # Using single sign-on in On-Site WebCSD
 
