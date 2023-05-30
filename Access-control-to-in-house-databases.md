@@ -176,3 +176,13 @@ You can now proceed to login.
 Your site admin, based on company policy, may decide to restrict users to sign in to the application using only SSO, and hence can disable the option to sign in locally with a username and password.
 
 # Form based registration
+
+**Administrators can setup user accounts in bulk so that users do not have to do this individually.**
+
+To create accounts, users need to register for an account and them confirm their account. 
+
+The first user to register will be set as the admin, there is no limit on the number of admin accounts.
+
+The admin accounts will have access to the user admin section in the account dropdown in the top right of On-Site WebCSD.
+
+From the user admin sections, you can manage users, roles and view the databases in On-Site WebCSD.
