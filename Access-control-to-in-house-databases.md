@@ -4,7 +4,7 @@ To create accounts users have two options
 
 **Administrators can do a bulk user creation or update.**
 
-# Bulk user management
+# Bulk user management **(Admin)**
 
 1. Navigate to the User Admin section. 
 
@@ -52,7 +52,7 @@ File with successful validation
 
  
 
-# Setting up single sign-on
+# Setting up single sign-on **(Admin)**
 
 ## Prerequisites
 To Enable SSO for onsite users, site admin must first register an application with a preferred OpenID Connect  identity provider, and obtain these open id access credentials: Client id, Client secret, Authority and CallbackPath. The following sub-sections provide guidelines on how to register an application with major identity providers such as Microsoft - Azure Active Directory (AAD), Google and LDAP providers such as Windows server Active Directory. 
@@ -137,7 +137,7 @@ services:
 
 ***
 
-# Using single sign-on in On-Site WebCSD
+# Using single sign-on in On-Site WebCSD **(All users)**
 
 ## For Existing Users
 
