@@ -2,6 +2,56 @@ To create accounts users have two options
 1. Using single sign-on which is available in release version 2.0.0.
 2. Using form based registration.
 
+**Administrators can do a bulk user creation or update.**
+
+# Bulk user management
+
+1. Navigate to the User Admin section. 
+
+![image](https://github.com/ccdc-opensource/on-site-webcsd/assets/84066349/72a00d59-c7cb-441b-8a92-5276922ec16e)
+
+2. Select Bulk Change Users.
+
+![image](https://github.com/ccdc-opensource/on-site-webcsd/assets/84066349/37f394c0-d7f3-4507-900b-eb88217c5be8)
+
+3. Download and populate the Template File or Create a CSV file with user data in the same format.
+ 
+![image](https://github.com/ccdc-opensource/on-site-webcsd/assets/84066349/054fe7bc-5ac1-424e-bef1-b8f7bbfb09bb)
+
+4. Select Select Bulk Change CSV File  to upload the populated CSV file and hit the Upload Bulk Change CSV File button to upload and validate the provided user details.
+
+5. Validation results would be displayed. If any errors are found, you’ll be alerted to make the necessary corrections and re-upload the file.
+
+File with failed validation
+
+![image](https://github.com/ccdc-opensource/on-site-webcsd/assets/84066349/3115cfaa-8383-41d3-ad98-dfe0f8eaf343)
+
+File with successful validation
+
+![image](https://github.com/ccdc-opensource/on-site-webcsd/assets/84066349/0659a03e-02cf-4d9f-8fb7-db5b45a0a77a)
+
+6. After carefully reviewing the user data, click Submit User Changes to finalize the bulk registration/change process.
+
+7. Download the generated report by clicking on the  Export User List to Excel button. This contains the initial passwords for the created accounts.
+
+## FAQ
+
+1. What fields are required on the CSV template file
+- Only the Email address is required and Roles are required.
+
+2. What happens when a user already exists?
+- The User’s role(s) would be updated
+
+![image](https://github.com/ccdc-opensource/on-site-webcsd/assets/84066349/ba65d8ff-6d1f-4c75-9abd-3e4e2b24e707)
+
+3. I forgot to download the final report containing the user passwords, what do I do?
+- Admin would have to reset/change each user's password manually.
+
+4.  Can I update existing users' roles in bulk as well? 
+-  Yes, populate the CSV file with the users Email address and their respective updated Roles, upload and the system will automatically update their roles.
+
+ 
+
 # Setting up single sign-on
 
 ## Prerequisites
