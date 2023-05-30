@@ -62,6 +62,32 @@ Copy the generated Credentials and/or download the generated JSON file which inc
 
 **Use https://accounts.google.com/ as the Authority and /signin-google as CallbackPath**
 
+## Enabling single sign-on in On-Site WebCSD
+
+Before proceeding with this section, you must have obtained the required credentials: Authority, ClientId, ClientSecret and CallbackPath.
+
+Update the  environment  section of the docker-compose.enable-sso.yml  file with the credentials.
+
+
+...
+
+services:
+  webcsd:
+    environment:      
+      - LoginPageSetup__EnableSSO=true
+      - LoginPageSetup__EnableFormBasedLogin=true
+      
+      - ThirdPartyCredentials__Authority=<Authority>
+      - ThirdPartyCredentials__ClientId=<Client Id>
+      - ThirdPartyCredentials__ClientSecret=<Client Secret>
+      - ThirdPartyCredentials__CallbackPath=<CallbackPath>
+      - ThirdPartyCredentials__DisplayName=<Name of SSO provider. Eg. Microsoft>
+
+**Note:  Admin can disable local authentication and require users to strictly sign in with only SSO by setting the LoginPageSetup__EnableFormBasedLogin variable to false**
+
+  2. Finally, include the  docker-compose.enable-sso.yml in the start-up command
+  docker-compose -f docker-compose.yml -f docker-compose.enable-sso.yml up -d
+
 # Using single sign-on in On-Site WebCSD
 
 ## For Existing Users
