@@ -4,6 +4,8 @@ To create accounts users have two options
 
 **Administrators can do a bulk user creation or update.**
 
+Below are instructions for setting up single sign-on using various providers, how to use single sign-on in On-Site WebCSD and how to create and link accounts using single sign-on.
+
 # Bulk user management **(Admin)**
 
 1. Navigate to the User Admin section. 
