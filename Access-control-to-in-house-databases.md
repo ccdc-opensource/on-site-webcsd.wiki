@@ -2,14 +2,14 @@ To create accounts users have two options
 1. Using single sign-on which is available in release version 2.0.0.
 2. Using form based registration.
 
-## Setting up single sign-on
+# Setting up single sign-on
 
-### Prerequisites
+## Prerequisites
 To Enable SSO for onsite users, site admin must first register an application with a preferred OpenID Connect  identity provider, and obtain these open id access credentials: Client id, Client secret, Authority and CallbackPath. The following sub-sections provide guidelines on how to register an application with major identity providers such as Microsoft - Azure Active Directory (AAD), Google and LDAP providers such as Windows server Active Directory. 
 
 **To use OpenID Connect (SSO), SSL must be enabled please see information here for how to set that up.**
 
-### Azure Active Directory (AAD)
+## Azure Active Directory (AAD)
 
 Sign in to the [Azure portal](https://portal.azure.com/).
 
@@ -37,10 +37,10 @@ On the Overview page, copy the client id and tenant id.
 
 **Replace <tenant id> in this endpoint https://login.microsoftonline.com/<tenant id>/v2.0  to form the  Authority credential.**
 
-### LDAP
+## LDAP
 Instructions for setting up LDAP for user access control in On-Site WebCSD can be requested through support@ccdc.cam.ac.uk
 
-### Google
+## Google
 
 Sign in as a [Google developer](http://console.developers.google.com/).
 
@@ -62,6 +62,6 @@ Copy the generated Credentials and/or download the generated JSON file which inc
 
 **Use https://accounts.google.com/ as the Authority and /signin-google as CallbackPath**
 
-## Using single sign-on in On-Site WebCSD
+# Using single sign-on in On-Site WebCSD
 
-## Form based registration
+# Form based registration
