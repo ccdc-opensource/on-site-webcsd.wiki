@@ -80,6 +80,22 @@ If login succeeds, you’ll be redirected back to the application and be notifie
 
 ![image](https://github.com/ccdc-opensource/on-site-webcsd/assets/84066349/cc829f73-03cc-49f8-83bb-fe7030018540)
 
-Info:  This process is only required on first login with SSO. Subsequent logins can be done straight away from the login page by clicking on the Continue with <SSO Provider>
+**Info: This process is only required on first login with SSO. Subsequent logins can be done straight away from the login page by clicking on the Continue with <SSO Provider>**
+
+## New Users
+
+From the Log in page, click Continue with <SSO Provider>  You’ll be redirected to the SSO provider to sign in (if  you’re not already signed in).
+
+On successful authentication, WebCSD will initiate an account registration process which will create a local profile on WebCSD and link it with the third party account you just signed into. 
+
+You will be presented with the Register page as shown below.  Enter your email in the space provided if it was not  pre-populated, and click Register.
+
+![image](https://github.com/ccdc-opensource/on-site-webcsd/assets/84066349/266d1a62-ef6f-4b3a-a4fb-639b8400880a)
+
+You can now proceed to login.
+
+## Disabled Local Authentication
+
+Your site admin, based on company policy, may decide to restrict users to sign in to the application using only SSO, and hence can disable the option to sign in locally with a username and password.
 
 # Form based registration
