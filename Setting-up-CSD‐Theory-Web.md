@@ -18,6 +18,14 @@ Relevant scripts can be found under ccdc > utitities > csp.
 
 Use the import_csp_landscape.py script to import the CIFs. This script can build a new database or update an existing one.
 
+| argument  | description  |  examples |
+|---|---|---|
+| landscape_database  | URL of the landscape database server (the same as the URL you use in your web browser)  | https://csd-theory.ccdc.cam.ac.uk <br /> https://csd-theory.ccdc.cam.ac.uk:8080  |
+| structure_database  | crystal structure database (.csdsqlx). <br /> Either point to an existing database via the filepath, or give it a name to build it directly.  | E:\CSP_Upload\existingLandscapeDatabaseName.csdsqlx <br /> newLandscapeDatabaseName.csdsqlx  |
+| cif_files           | CIF file(s) for structure(s) to be imported to the landscape and structure databases (.cif)  | E:\CSP_Upload\CSP_enriched_CIFs\singlestructurelandscape.cif <br /> E:\CSP_Upload\CSP_enriched_CIFs\*.cif  |
+| -n LANDSCAPE_NAME   | The name of the CSP landscape. <br /> If not included, landscape name will be generated from the CIFs  |   |
+| -v, --validate      | Validate, rather than add, that the CIF files have been added to a CSP landscape  |   |
+
 Some sample commands include:
 
 Validate importing a single CIF into an existing database at https://csd-theory.ccdc.cam.ac.uk :
