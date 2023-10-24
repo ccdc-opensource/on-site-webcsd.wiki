@@ -30,11 +30,11 @@ Some sample commands include:
 
 Validate importing a single CIF into an existing database at https://csd-theory.ccdc.cam.ac.uk :
 
-import_csp_landscape.py https://csd-theory.ccdc.cam.ac.uk E:\CSP_Upload\existingLandscapeDatabaseName.csdsqlx E:\CSP_Upload\CSP_enriched_CIFs\singlestructurelandscape.cif -v
+`import_csp_landscape.py https://csd-theory.ccdc.cam.ac.uk E:\CSP_Upload\existingLandscapeDatabaseName.csdsqlx E:\CSP_Upload\CSP_enriched_CIFs\singlestructurelandscape.cif -v`
 
 Import a folder of CIFs into a new database called "NewDatabase.csdsqlx" at https://csd-theory.ccdc.cam.ac.uk:8080/, with landscape name “NewLandscape”:
 
-import_csp_landscape.py https://csd-theory.ccdc.cam.ac.uk:8080 NewDatabase.csdsqlx E:\CSP_Upload\CSP_enriched_CIFs\*.cif -n NewLandscape
+`import_csp_landscape.py https://csd-theory.ccdc.cam.ac.uk:8080 NewDatabase.csdsqlx E:\CSP_Upload\CSP_enriched_CIFs\*.cif -n NewLandscape`
 
 ### Adding the CSD-Theory Landscape Database to the Server
 
