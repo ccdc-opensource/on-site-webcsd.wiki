@@ -36,7 +36,7 @@ etc
 
 Please note that process will need to be repeated to copy further updates to your local repository.
 
-## Kubernetes support
+# Kubernetes support
 Kubernetes will not be a supported platform however we have provided instructions on what to do to use it.
 
 If you wish to run WebCSD in a Kubernetes environment you can use the kompose tool. Kompose takes Docker Compose files and translates them into Kubernetes resources. More information can be found here:
