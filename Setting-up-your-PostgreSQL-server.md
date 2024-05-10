@@ -1,5 +1,15 @@
 With the release of version 4.0 we no longer ship the database in a container. Instead customers should use their own instance of Postgres to host the database.
 
+Recommended requirements for postgres server without Macromolecule Hub:
+
+* Postgres version 14 or newer
+* 100GB free hd space
+
+Recommended requirements for postgres server including Macromolecule Hub:
+
+* Postgres version 14 or newer
+* 200GB free hd space
+
 # Getting the latest version of the CSD Database
 Contact [support@ccdc.cam.ac.uk](mailto:support@ccdc.cam.ac.uk) for assistance in getting the postgres database / databases you need. They will be able to provide you with a link to download the databases to your infrastructure.
 
