@@ -16,7 +16,10 @@ Contact [support@ccdc.cam.ac.uk](mailto:support@ccdc.cam.ac.uk) for assistance i
 # Restore database
 Restore the databases you have downloaded into your new environment:
 
-```pg_restore -C -d <<database name>> < downloaded_database_name.dump```
+```
+psql -c "CREATE DATABASE \"csd-database\""
+pg_restore --no-owner -d csd-database < downloaded_database_name.dump
+```
 
 If you are unable to perform a database backup as described above, please contact [support@ccdc.cam.ac.uk](mailto:support@ccdc.cam.ac.uk) for assistance.
 
