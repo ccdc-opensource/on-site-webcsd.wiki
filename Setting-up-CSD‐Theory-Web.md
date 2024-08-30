@@ -63,6 +63,7 @@ Update locations and names in the the webcsdbackend volumes and environment sect
     environment:
       - ServiceSettings__Databases__2__Name=LandscapeDatabaseName
       - ServiceSettings__Databases__2__ConnectionString=/csd-data/LandscapeDatabaseName.csdsqlx
+      - ServiceSettings__Databases__2__Speciality__0=CSP
 ```
 
 the volumes of the webcsd-theory section and optional settings in the environment section (described below), e.g.
