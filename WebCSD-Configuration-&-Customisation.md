@@ -1,5 +1,23 @@
 This section details a number of customisations you can make to WebCSD. In order to keep these settings from being accidentally over-written, we recommend putting any customisations in a separate docker-compose file, e.g. docker-compose.customisations.yml. This acts as an [override file](https://docs.docker.com/compose/extends/) which you will have to include in the startup command. Alternatively you could add these settings into the aforementioned db-config file to keep all of your configuration in one place.
 
+# Formatting conventions
+
+* Any file location beginning `/path/to` should be replaced by the file location on your docker host.
+* Any filename or text in angle brackets should be replaced by your own content and the angle brackets removed.
+* In lines with two pathnames separated by a colon, the first is generally the location on your docker host and needs to be customised. The second is the location in the container and should be left alone.
+
+For example, you might change the line
+
+```
+- /path/to/logo/<CompanyLogo.png>:/app/wwwroot/images/OnSite-logo.png
+```
+
+to
+
+```
+- /usr/local/logos/MyCompanyLogo.png:/app/wwwroot/images/OnSite-logo.png
+```
+
 # Adding system administrators
 WebCSD allows you to display local system administrators who can provide support. To add one or more email addresses of system administrators, add them to the webcsd section of your own docker-compose file.
 
