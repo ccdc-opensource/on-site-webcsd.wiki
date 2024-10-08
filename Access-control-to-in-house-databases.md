@@ -13,6 +13,14 @@ From the user admin sections, you can manage users, roles and view the databases
 
 Below are instructions for setting up single sign-on using various providers, how to use single sign-on in On-Site Lattice and WebCSD, and how to create and link accounts using single sign-on.
 
+## Default database access
+
+Users who are not logged in cannot access any databases.
+
+Logged in users including admin users can only access the CSD by default.
+
+Whether SSO or form-based registration is in use, the first user to register will automatically be assigned the Admin role. This allows them to configure and assign roles via a GUI. Each role can have access to different databases.
+
 # Bulk user management (Admin)
 1. Navigate to the User Admin section via WebCSD or the New Lattice Platform. 
 
@@ -191,3 +199,11 @@ Your site admin, based on company policy, may decide to restrict users to sign i
 To create accounts, users need to register for an account if an admin has not created it using the bulk creation process.
 
 Users can then log in and access databases based on their roles.
+
+# Turning off the user access control
+If you want to turn off the User Access Control and don't want users to register and sign in then include the docker-compose.disable-user-access.yml file in the startup command:
+
+```docker-compose -f docker-compose.yml -f docker-compose.disable-user-access.yml up -d```urning off the user access control
+If you want to turn off the User Access Control and don't want users to register and sign in then include the docker-compose.disable-user-access.yml file in the startup command:
+
+```docker-compose -f docker-compose.yml -f docker-compose.disable-user-access.yml up -d```
