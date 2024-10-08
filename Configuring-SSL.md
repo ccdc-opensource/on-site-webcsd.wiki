@@ -5,7 +5,9 @@ To configure HTTPS, you will need to do the following:
 
 1. Obtain a certificate and store it in a folder that can be referenced in the volumes section (path/to/certificate).
 
-2. Update the csd-platform service in your docker-compose file to configure HTTPS support. An example of what to add and in which section, is shown below:
+2. Rename the file `docker-compose.sample.ssl.yml` to `docker-compose.ssl.yml`.
+
+3. Update the csd-platform service in your `docker-compose.ssl.yml` file to configure HTTPS support. An example of what to add and in which section, is shown below:
 ```
   services:
   csd-platform:
