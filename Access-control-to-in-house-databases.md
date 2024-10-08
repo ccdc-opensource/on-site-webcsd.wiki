@@ -203,7 +203,4 @@ Users can then log in and access databases based on their roles.
 # Turning off the user access control
 If you want to turn off the User Access Control and don't want users to register and sign in then include the docker-compose.disable-user-access.yml file in the startup command:
 
-```docker-compose -f docker-compose.yml -f docker-compose.disable-user-access.yml up -d```urning off the user access control
-If you want to turn off the User Access Control and don't want users to register and sign in then include the docker-compose.disable-user-access.yml file in the startup command:
-
 ```docker-compose -f docker-compose.yml -f docker-compose.disable-user-access.yml up -d```
