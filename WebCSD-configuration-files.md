@@ -6,7 +6,7 @@ WebCSD configuration is handled via a number of `.yml` files which can be includ
 
 `docker-compose.yml` is the main configuration file. We do not recommend editing it - instead put your changes in a separate "override file" and add it into the `docker compose` command. Example changes are listed at [WebCSD Configuration And Customisation](https://github.com/ccdc-opensource/on-site-webcsd/wiki/WebCSD-Configuration-&-Customisation).
 
-Configuration files other than the main file may be renamed, particularly those with "sample" in the name. Which of these files you need to use depends on your WebCSD configuration. If you plan to connect to your WebCSD server via https (the default setting), you will need to make sure your SSL certificate has been set up, then edit `docker-compose.sample.ssl.yml` to point to your certificate files and include it in the `docker compose` command.
+Configuration files other than the main file may be renamed, particularly those with "sample" in the name. Which of these files you need to use depends on your WebCSD configuration. To secure connections via SSL which is now compulsory, you will need to make sure your SSL certificate has been set up, then edit `docker-compose.sample.ssl.yml` to point to your certificate files and include it in the `docker compose` command. More details are given at [Configuring SSL](https://github.com/ccdc-opensource/on-site-webcsd/wiki/Configuring-SSL).
 
 # Files relating to databases
 
