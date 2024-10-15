@@ -1,5 +1,5 @@
 # Running On-Site WebCSD under SSL
-SSL is now enabled by default, to customise this, we recommend following a similar process to that described in the database configuration and user interface customisation sections. Which is to store these settings in a separate docker-compose file. You can then include this file in your startup command.
+SSL is now required and if it is unconfigured the server will use a built-in self-signed certificate which is insecure. To customise this, we recommend following a similar process to that described in the database configuration and user interface customisation sections, which is to store these settings in a separate docker-compose file. You can then include this file in your startup command.
 
 To configure HTTPS, you will need to do the following:
 
