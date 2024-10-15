@@ -10,6 +10,20 @@ Recommended requirements for postgres server including Macromolecule Hub:
 * Postgres version 14 or newer
 * 200GB free hd space
 
+For supported operating systems the native version of postgres should be sufficient. To install on RHEL / Rocky Linux:
+
+```sh
+sudo yum install postgresql-server
+```
+
+To install on Ubuntu:
+
+```sh
+sudo apt-get install postgresql
+```
+
+N.B. The postgresql server must also be configured to allow network connections from the WebCSD server.
+
 # Getting the latest version of the CSD Database
 Contact [support@ccdc.cam.ac.uk](mailto:support@ccdc.cam.ac.uk) for assistance in getting the postgres database / databases you need. They will be able to provide you with a link to download the databases to your infrastructure.
 
