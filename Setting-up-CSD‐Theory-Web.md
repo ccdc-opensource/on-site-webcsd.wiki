@@ -10,13 +10,19 @@ These two databases are used in conjunction to create the CSD-Theory charts and 
 
 ## Adding the CSD-Theory Landscape Database
 
+### Adding a CSD-Theory Metadata database (CSPDatabase.db) to the Server
+
+Ensure you have copied the blank `CSPDatabase.db` to your `/csd-data/` folder and ensure the name is `CSPDatabase.db`
+
+Containers run as the ccdc user, so run `chown ccdc.ccdc` on the `CSPDatabase.db file`. The user "ccdc" must have read access to any in-house or CSP databases, as indicated in [link](https://github.com/ccdc-opensource/on-site-webcsd#installation).
+
 ### Creating or Updating a CSD-Theory Landscape Database
 
 To create or update a CSD-Theory Landscape Database, you will need the Python Utilities. These can be downloaded from the [CCDC Downloads page](https://www.ccdc.cam.ac.uk/support-and-resources/downloads/) under CSD Python API > Python CSD Python API Utilities. If you do not see the CSD Python API listed in the available downloads, you may need to sign in. 
 
 Relevant scripts can be found under ccdc > utitities > csp.
 
-Use the import_csp_landscape.py script to import the CIFs. This script can build a new database or update an existing one.
+Use the `import_csp_landscape.py` script to import the CIFs. This script can build a new database or update an existing one.
 
 | argument  | description  |  examples |
 |---|---|---|
@@ -28,27 +34,21 @@ Use the import_csp_landscape.py script to import the CIFs. This script can build
 
 Some sample commands include:
 
-Validate importing a single CIF into an existing database at https://csd-theory.ccdc.cam.ac.uk :
+Validate importing a single CIF into an existing database at <https://csd-theory.ccdc.cam.ac.uk> :
 
 `import_csp_landscape.py https://csd-theory.ccdc.cam.ac.uk E:\CSP_Upload\existingLandscapeDatabaseName.csdsqlx E:\CSP_Upload\CSP_enriched_CIFs\singlestructurelandscape.cif -v`
 
-Import a folder of CIFs into a new database called "NewDatabase.csdsqlx" at https://csd-theory.ccdc.cam.ac.uk:8080/, with landscape name “NewLandscape”:
+Import a folder of CIFs into a new database called "NewDatabase.csdsqlx" at <https://csd-theory.ccdc.cam.ac.uk:8080/>, with landscape name “NewLandscape”:
 
 `import_csp_landscape.py https://csd-theory.ccdc.cam.ac.uk:8080 NewDatabase.csdsqlx E:\CSP_Upload\CSP_enriched_CIFs\*.cif -n NewLandscape`
 
 ### Adding the CSD-Theory Landscape Database to the Server
 
-The CSD-Theory Landscape database needs to be added to the /csd-data/ folder.
+The CSD-Theory Landscape database needs to be added to the `/csd-data/` folder.
 
-If you are copying the database via an SCP command to transfer the file between a local host and a remote host, you may need to run chown on the /csd-data/ folder to change it to the owner who is running SCP, such as onsiteadmin. 
+If you are copying the database via an SCP command to transfer the file between a local host and a remote host, you may need to run chown on the `/csd-data/` folder to change it to the owner who is running SCP, such as onsiteadmin. 
 
-Ensure once the SCP command is complete, you change the owner of /csd-data/ and all databases inside back to ccdc.
-
-### Adding a CSD-Theory Metadata database (CSPDatabase.db) to the Server
-
-Ensure you have copied the blank CSPDatabase.db to your /csd-data/ folder and ensure the name is CSPDatabase.db
-
-Containers run as the ccdc user, so run chown ccdc.ccdc on the CSPDatabase.db file. The user "ccdc" must have read access to any in-house or CSP databases, as indicated in [link](https://github.com/ccdc-opensource/on-site-webcsd#installation).
+Ensure once the SCP command is complete, you change the owner of `/csd-data/` and all databases inside back to ccdc.
 
 ### Mapping to the databases in docker-compose.database.yml
 
