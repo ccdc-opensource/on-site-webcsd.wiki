@@ -2,9 +2,9 @@
 
 This section of the wiki contains information on the setup options for CSD-Theory Web. CSD-Theory Web requires two databases:
 
-1. A CSD-Theory metadata database containing additional theoretical data. This must be named CSPDatabase.db.
+1. A CSD-Theory metadata database containing additional theoretical data. This must be named `CSPDatabase.db`.
 
-2. A CSD-Theory landscape database for initial searching of landscape structures, e.g. CSPLandscape.csdsqlx
+2. A CSD-Theory landscape database for initial searching of landscape structures, e.g. `CSPLandscape.csdsqlx`.
 
 These two databases are used in conjunction to create the CSD-Theory charts and reports.
 
@@ -12,9 +12,9 @@ These two databases are used in conjunction to create the CSD-Theory charts and 
 
 ### Adding a CSD-Theory Metadata database (CSPDatabase.db) to the Server
 
-Ensure you have copied the blank `CSPDatabase.db` to your `/csd-data/` folder and ensure the name is `CSPDatabase.db`
-
-Containers run as the ccdc user, so run `sudo chown -R ccdc:ccdc` on the `csd-data` folder. The user "ccdc" must have read access to any in-house or CSP databases, as indicated in [link](https://github.com/ccdc-opensource/on-site-webcsd#installation).
+* Ensure you have copied the blank `CSPDatabase.db` to your `/csd-data/` folder and ensure the name is `CSPDatabase.db`.
+* Containers run as the ccdc user, so run `sudo chown ccdc:ccdc` on the `CSPDatabase.db` file which the server will edit when the ingestion script is run.
+* The WebCSD server must be running when you run the ingestion script.
 
 ### Creating or Updating a CSD-Theory Landscape Database
 
@@ -22,7 +22,7 @@ To create or update a CSD-Theory Landscape Database, you will need the Python Ut
 
 Relevant scripts can be found under ccdc > utilities > csp.
 
-Use the `import_csp_landscape.py` script to import the CIFs. This script can build a new database or update an existing one. Run the script as the ccdc user so that it can write to the `csd-data` directory.
+Use the `import_csp_landscape.py` script to import the CIFs. This script can build a new database or update an existing one. Run the script as a user who  can write to the `csd-data` directory.
 
 | argument  | description  |  examples |
 |---|---|---|
@@ -48,7 +48,7 @@ The CSD-Theory Landscape database needs to be added to the `/csd-data/` folder.
 
 If you are copying the database via an SCP command to transfer the file between a local host and a remote host, you may need to run chown on the `/csd-data/` folder to change it to the owner who is running SCP, such as onsiteadmin. 
 
-Ensure once the SCP command is complete, you change the owner of `/csd-data/` and all databases inside back to ccdc.
+Ensure once the SCP command or ingestion script run is complete, you change the owner of `/csd-data/` and all databases inside back to ccdc. The user "ccdc" must have read access to any in-house or CSP databases, as indicated in [link](https://github.com/ccdc-opensource/on-site-webcsd#installation).
 
 ### Mapping to the databases in docker-compose.database.yml
 
