@@ -22,7 +22,7 @@ To create or update a CSD-Theory Landscape Database, you will need the Python Ut
 
 Relevant scripts can be found under ccdc > utilities > csp.
 
-Use the `import_csp_landscape.py` script to import the CIFs. This script can build a new database or update an existing one.
+Use the `import_csp_landscape.py` script to import the CIFs. This script can build a new database or update an existing one. Run the script as the ccdc user so that it can write to the `csd-data` directory.
 
 | argument  | description  |  examples |
 |---|---|---|
