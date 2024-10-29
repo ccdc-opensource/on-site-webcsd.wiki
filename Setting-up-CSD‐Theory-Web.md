@@ -14,13 +14,13 @@ These two databases are used in conjunction to create the CSD-Theory charts and 
 
 Ensure you have copied the blank `CSPDatabase.db` to your `/csd-data/` folder and ensure the name is `CSPDatabase.db`
 
-Containers run as the ccdc user, so run `chown ccdc.ccdc` on the `CSPDatabase.db file`. The user "ccdc" must have read access to any in-house or CSP databases, as indicated in [link](https://github.com/ccdc-opensource/on-site-webcsd#installation).
+Containers run as the ccdc user, so run `sudo chown -R ccdc:ccdc` on the `csd-data` folder. The user "ccdc" must have read access to any in-house or CSP databases, as indicated in [link](https://github.com/ccdc-opensource/on-site-webcsd#installation).
 
 ### Creating or Updating a CSD-Theory Landscape Database
 
-To create or update a CSD-Theory Landscape Database, you will need the Python Utilities. These can be downloaded from the [CCDC Downloads page](https://www.ccdc.cam.ac.uk/support-and-resources/downloads/) under CSD Python API > Python CSD Python API Utilities. If you do not see the CSD Python API listed in the available downloads, you may need to sign in. 
+To create or update a CSD-Theory Landscape Database, you will need the Python Utilities. These can be downloaded from the [CCDC Downloads page](https://www.ccdc.cam.ac.uk/support-and-resources/downloads/) under CSD Python API > Python CSD Python API Utilities, or by filling in the form to [request download links](https://www.ccdc.cam.ac.uk/support-and-resources/csdsdownloads/).
 
-Relevant scripts can be found under ccdc > utitities > csp.
+Relevant scripts can be found under ccdc > utilities > csp.
 
 Use the `import_csp_landscape.py` script to import the CIFs. This script can build a new database or update an existing one.
 
