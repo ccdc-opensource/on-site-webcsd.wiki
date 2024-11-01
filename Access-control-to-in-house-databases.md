@@ -3,7 +3,7 @@ To create accounts users have two options
 1. Using single sign-on.
 2. Using form based registration.
 
-The first user to register will be set as the admin, there is no limit on the number of admin accounts.
+The first user to register will be set as the admin, there is no limit on the number of admin accounts. To be able to see in-house databases as an admin you will need to add the databases to the admin role. By default all users including admin start with no access to any in-house databases.
 
 The admin accounts will have access to the user admin section in the account dropdown in the top right of On-Site WebCSD, or the Lattice platform.
 
