@@ -2,17 +2,19 @@
 
 This section of the wiki contains information on the setup options for CSD-Theory Web. CSD-Theory Web requires two databases:
 
-1. A CSD-Theory metadata database containing additional theoretical data. This must be named `CSPDatabase.db`.
+1. A CSD-Theory metadata database containing additional theoretical data. This must be named `CSPDatabase.db`. This is populated during the ingestion script.
 
-2. A CSD-Theory landscape database for initial searching of landscape structures, e.g. `CSPLandscape.csdsqlx`.
+2. A CSD-Theory landscape database for initial searching of landscape structures, e.g. `CSPLandscape.csdsqlx`. This is populated during the ingestion script.
 
 These two databases are used in conjunction to create the CSD-Theory charts and reports.
+
+We have provided both a CSPDatabase.db and CSPLandscape.csdsqlx with an example landscape. You can use this to set up CSD-Theory before adding your own landscapes. Once you have ingested your landscapes you will need to remove the example landscape following the instructions further down the page.
 
 ## Adding the CSD-Theory Landscape Database
 
 ### Adding a CSD-Theory Metadata database (CSPDatabase.db) to the Server
 
-* Ensure you have copied the blank `CSPDatabase.db` to your `/csd-data/` folder and ensure the name is `CSPDatabase.db`.
+* Ensure you have copied the sample `CSPDatabase.db` from the `/sample-data/` to your `/csd-data/` folder and ensure the name is `CSPDatabase.db`.
 * Containers run as the ccdc user, so run `sudo chown ccdc:ccdc` on the `CSPDatabase.db` file which the server will edit when the ingestion script is run.
 * The WebCSD server must be running when you run the ingestion script.
 
@@ -109,3 +111,11 @@ Structures within a landscape can also be compared to experimental data from an 
 ```python csp_cross_reference.py http://my.landscape.server:12345 wonder_drug.csdsqlx my_in-house_database.csdsql```
 
 This will cross reference all structures in the CSP database "wonder_drug" with observed structures in the my_inhouse_database of experimental structures. If no in-house database is referenced the script will run a comparison against the CSD.
+
+### Remove a landscape 
+
+You can remove a landscape by running the following Python script. 
+
+```python delete_csp_landscape.py http://my.landscape.server:12345/ wonder_drug.csdsqlx wonder_drug```
+
+More information on this script can be found in the CSD Python API documentation.
