@@ -78,12 +78,6 @@ SSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, bits: 256, co
 Type "help" for help.
 ```
 
-## Unable to download current entry as cif or pdb file if CSD database is selected
-
-This is an issue in version 1.0.0. 
-
-You will still be able to download current entry as cif or pdb for in-house structures, providing the CSD Database is not selected when performing the search.
-
 ## While the docker login command works I am unable to pull docker images and receive an error
 
 If you receive an error like
