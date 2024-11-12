@@ -21,6 +21,31 @@ Logged in users including admin users can only access the CSD by default.
 
 Whether SSO or form-based registration is in use, the first user to register will automatically be assigned the Admin role. This allows them to configure and assign roles via a GUI. Each role can have access to different databases.
 
+## User management (Admin)
+1. Navigate to the User Admin section via WebCSD or the New Lattice Platform.
+
+![image](https://github.com/user-attachments/assets/1b75c2af-4daf-4832-8b32-459de9d2450f)
+
+2. Go to Databases tab. Here you can see an index assigned to each database which is taken from the container configuration.
+
+![image](https://github.com/user-attachments/assets/6c303687-8ec1-46a9-993d-b6b6f9f0d6da)
+
+3. Go to Roles tab. Here you can see the name of available roles and indices of the databases accessible for the users with this role.
+
+![image](https://github.com/user-attachments/assets/be3fab60-458b-4895-bb58-dc5e9663dadf)
+
+4. You can add a new role by entering its name into the relevant field and clicking Add New Role.
+
+![image](https://github.com/user-attachments/assets/1203218b-bb26-49c5-99e2-a9c0309d812a)
+
+5. You can click on the Edit button to the right of each role and tick those databases which you want to make available for the users with this role. Click on Submit when all the relevant databases are selected.
+
+![image](https://github.com/user-attachments/assets/a691132f-06fc-41a6-a016-95bbe808a344)
+
+6. You can assign roles separately for each user or in a bulk manner (described in the next section). To assign role(s) to one user, go to Users and click Manage roles to the right of their email.
+
+![image](https://github.com/user-attachments/assets/4380b95f-5ff9-4a1d-84eb-5b47fb543b54)
+
 # Bulk user management (Admin)
 1. Navigate to the User Admin section via WebCSD or the New Lattice Platform. 
 
