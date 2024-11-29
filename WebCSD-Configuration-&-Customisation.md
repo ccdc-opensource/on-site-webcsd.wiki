@@ -65,7 +65,7 @@ If you want to turn off the User Access Control and don't want users to register
 ```docker-compose -f docker-compose.yml -f docker-compose.disable-user-access.yml up -d```
 
 # Associated Structure Links Configuration
-On-Site WebCSD can be configured to display links associated with a structure, e.g DOI links or File links. To do this you will need a CSV file containing structures with their associated data and any files you may want to download. The CSV file is used by webcsdbackend and should configured in the environment section by adding the following line to the environment section under webcsdbackend:
+On-Site WebCSD can be configured to display links associated with a structure, e.g DOI links or File links. To do this you will need a CSV file containing structures with their associated data and any files you may want to download. The CSV file is used by webcsdbackend and should configured in the environment section by adding the following line to the environment section under webcsdbackend in your in-house database yml file:
 
 ```
 services:
