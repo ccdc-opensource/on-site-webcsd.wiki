@@ -65,7 +65,34 @@ If you want to turn off the User Access Control and don't want users to register
 ```docker-compose -f docker-compose.yml -f docker-compose.disable-user-access.yml up -d```
 
 # Associated Structure Links Configuration
-On-Site WebCSD can be configured to display links associated with a structure, e.g DOI links or File links. To do this you will need a CSV file containing structures with their associated data and any files you may want to download. The CSV file belongs in webcsdbackend and is configured in the environment section. Any related files belong to webcsd where the location is configured in the volumes section. The related files can be stored within a folder structure. It is important to note that any file links set up in the CSV file, must point to the correct location of these files, otherwise the file will not download when the link is clicked. For example, given the folder structure:
+On-Site WebCSD can be configured to display links associated with a structure, e.g DOI links or File links. To do this you will need a CSV file containing structures with their associated data and any files you may want to download. The CSV file is used by webcsdbackend and should configured in the environment section by adding the following line to the environment section under webcsdbackend:
+
+```
+services:
+  webcsdbackend:
+    volumes:
+      - /path/to/database-1:/csd-data/database-1
+      - /path/to/database-2:/csd-data/database-2
+    environment:
+      - ServiceSettings__Databases__2__Name=database-1
+      - ServiceSettings__Databases__2__ConnectionString=/csd-data/database-1
+      - ServiceSettings__Databases__3__Name=database-2
+      - ServiceSettings__Databases__3__ConnectionString=/csd-data/database-2
+      - ServiceSettings__StructureInfoLocation=/csd-data/structure-links.csv
+```
+Note that this assumes the structure-links.csv is located in the csd-data directory. Change the location to where the csv file you are using is located.
+
+The related files themselves are used by webcsd and their location is configured in the volumes section of the in-house database yml file, i.e. 
+
+```
+webcsd:
+    volumes:
+      - ./path/to/structure/files:/structure-files
+```
+
+Here the structure files in ./path/to/structure/files is mounted as /structure-files, which is where WebCSD will expect to find them.
+
+The related files can be stored within a folder structure. It is important to note that any file links set up in the CSV file, must point to the correct location of these files, otherwise the file will not download when the link is clicked. For example, given the folder structure:
 
 ```
 \structure-files
