@@ -73,6 +73,7 @@ services:
     volumes:
       - /path/to/database-1:/csd-data/database-1
       - /path/to/database-2:/csd-data/database-2
+      - /path/to/structure-links.csv:/csd-data/structure-links.csv:RO
     environment:
       - ServiceSettings__Databases__2__Name=database-1
       - ServiceSettings__Databases__2__ConnectionString=/csd-data/database-1
@@ -80,7 +81,7 @@ services:
       - ServiceSettings__Databases__3__ConnectionString=/csd-data/database-2
       - ServiceSettings__StructureInfoLocation=/csd-data/structure-links.csv
 ```
-Note that this assumes the structure-links.csv is located in the csd-data directory. Change the location to where the csv file you are using is located.
+This mounts the structure-links.csv in the csd-data directory. Change the location to where the csv file you are using is located.
 
 The related files themselves are used by webcsd and their location is configured in the volumes section of the in-house database yml file, i.e. 
 
