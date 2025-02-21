@@ -28,7 +28,13 @@ N.B. The postgresql server must also be configured to allow network connections 
 Contact [support@ccdc.cam.ac.uk](mailto:support@ccdc.cam.ac.uk) for assistance in getting the postgres database / databases you need. They will be able to provide you with a link to download the databases to your infrastructure.
 
 # Restore database
-Restore the databases you have downloaded into your new environment:
+Restore the databases you have downloaded into your new environment. If you are replacing an existing database first delete it:
+
+```
+psql -c "DROP DATABASE \"csd-database\""
+```
+
+Then install the new database:
 
 ```
 psql -c "CREATE DATABASE \"csd-database\""
