@@ -42,8 +42,3 @@ pg_restore --no-owner -d csd-database < downloaded_database_name.dump
 ```
 
 If you are unable to perform a database backup as described above, please contact [support@ccdc.cam.ac.uk](mailto:support@ccdc.cam.ac.uk) for assistance.
-
-# Point services to use the postgres databases
-The best way to do this is to update the .env file as part of your installation. The connection string is held within the CSD_DB_CONNECTIONSTRING parameter.
-
-```CSD_DB_CONNECTIONSTRING=Server=database-server;Port=5432;Database=csd-database;User Id=postgres;Password=passwordhere```
