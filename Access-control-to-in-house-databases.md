@@ -117,9 +117,7 @@ To Enable SSO for On-Site users, site admin must first register an application w
 
 * Enter a Name for your application, for example CCDC-WebCSD. Users of your app might see this name, and you can change it later.
 
-* Add the URL https://{webcsd-url}/signin-oidc in Redirect URI as a single page application (SPA). 
-
-* Copy /signin-oidc to be used as the CallbackPath in section 3 (Enabling SSO).
+* Add the URL https://{webcsd-url}/identity/signin-oidc in Redirect URI as a Web platform 
 
 * Select Register.
 
@@ -129,11 +127,11 @@ To Enable SSO for On-Site users, site admin must first register an application w
 
 * Under Manager, select Certificates & Secrets
 
-* Select +New client secret, enter a description, select secret expiry date and select Add to generate a client secret. Copy the generate Client secret value
+* Select +New client secret, enter a description, select secret expiry date and select Add to generate a client secret. Copy the generate Client secret value as it can't be retrieved after this point
 
-* On the Overview page, copy the client id and tenant id.
+* On the Overview page, also copy the client id (Application (client) ID) and tenant id (Directory (tenant) ID).
 
-* **Replace in this endpoint https://login.microsoftonline.com//v2.0 to form the Authority credential.**
+* **Replace in this endpoint https://login.microsoftonline.com/{tenant id}/v2.0 to form the Authority credential.**
 
 ## LDAP
  
@@ -161,24 +159,29 @@ Sign in as a [Google developer](http://console.developers.google.com/).
 * **Use https://accounts.google.com/ as the Authority and /signin-google as CallbackPath**
 
 ## Enabling single sign-on
-Before proceeding with this section, you must have obtained the required credentials: Authority, ClientId, ClientSecret and CallbackPath.
+Before proceeding with this section, you must have obtained the required credentials: Authority, ClientId and ClientSecret.
 
 Update the environment section of the **docker-compose.enable-sso.yml** file with the credentials.
 
 ```
-services: 
-    ccdc-identity: 
-        environment:
-
 services:
   ccdc-identity:
-    environment:      
-      - OnSiteLoginSetup__EnableSingleSignOn=true      
-      - ThirdPartyCredentials__Authority=<Authority>
-      - ThirdPartyCredentials__ClientId=<Client Id>
-      - ThirdPartyCredentials__ClientSecret=<Client Secret>
-      - ThirdPartyCredentials__CallbackPath=<CallbackPath>
-      - ThirdPartyCredentials__DisplayName=<Name of SSO provider. Eg. Microsoft>
+    environment:
+      - OnSiteLoginSetup__EnableSingleSignOn=true
+      - OnSiteLoginSetup__EnableFormBasedLogin=true
+      - ThirdPartyCredentials__CallbackPath=/Identity/signin-oidc
+      
+      # Single Sign On Configuration
+      # The following configuration is required to enable single sign on
+
+      # The authority URL of the identity provider
+      - ThirdPartyCredentials__Authority=https://login.microsoftonline.com/{Directory (tenant) ID}/v2.0
+      # The client id of the application registered with the identity provider
+      - ThirdPartyCredentials__ClientId={Application (client) ID}
+      # The client secret of the application registered with the identity provider
+      - ThirdPartyCredentials__ClientSecret={Client Secret Value}
+      # The display name of the identity provider
+      - ThirdPartyCredentials__DisplayName={Name of SSO provider. Eg. Microsoft}
 ```
 **Note: Admin can disable local authentication and require users to strictly sign in with only SSO by setting the OnSiteLoginSetup__EnableFormBasedLogin variable to false**
 
