@@ -228,7 +228,5 @@ To create accounts, users need to register for an account if an admin has not cr
 
 Users can then log in and access databases based on their roles.
 
-# Turning off the user access control
-If you want to turn off the User Access Control and don't want users to register and sign in then include the docker-compose.disable-user-access.yml file in the startup command:
-
-```docker-compose -f docker-compose.yml -f docker-compose.disable-user-access.yml up -d```
+# Changes from the 4.3.0 release
+For earlier versions of the On-Site platform it was possible to disable all user access control. This ability has now been removed due to additional functionality granted to users with administrator rights.
