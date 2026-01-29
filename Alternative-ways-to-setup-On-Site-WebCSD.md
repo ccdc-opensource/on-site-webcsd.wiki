@@ -26,13 +26,15 @@ IDENTITY_DATABASE=csd-identity
 Now you can use a shorter command (answer Yes to the initial “Do you want to continue?” question).
 
 ```.\OnSiteInstaller.exe --accept-licenses --confirm-command install --root <installation directory>```
+
 # Storing the docker images in your local repository
 If you want to store the docker images in your own repository follow the below steps:
 
-1. Get a copy of this git repository as in the Prerequisites section above.
+1. Download and unzip a copy of the source code of the latest release from [the Releases page](https://github.com/ccdc-opensource/on-site-webcsd/releases). Change to the `on-site-webcsd-VERSION` folder containing the docker compose files.
+
 2. Run the below command to download the docker images
 
-```docker-compose pull```
+```docker compose pull```
 
 3. For each docker image run "docker tag <oldrepo/service:version> <newrepo/service:version>" e.g.
 
@@ -60,7 +62,7 @@ etc
 
 6. Include the new file in the startup command, so if you are also using local database configurations the command will be:
 
-```docker-compose -f docker-compose.yml -f docker-compose.db-config.yml -f docker-compose.service-config.yml up -d```
+```docker compose -f docker-compose.yml -f docker-compose.db-config.yml -f docker-compose.service-config.yml up -d```
 
 Please note that process will need to be repeated to copy further updates to your local repository.
 
