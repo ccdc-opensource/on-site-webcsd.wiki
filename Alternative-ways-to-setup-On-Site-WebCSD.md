@@ -65,4 +65,4 @@ etc
 Please note that process will need to be repeated to copy further updates to your local repository.
 
 # Kubernetes support
-We are currently adding Kubernetes support. Contact us if you would like to learn more about installing on Kubernetes.
+We do not currently offer Kubernetes support; please contact us to discuss your preferred installation options.
