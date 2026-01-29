@@ -8,21 +8,19 @@ If you would like to provide some feedback our support team would be happy to he
 
 # Offline Installation
 
-This release will be only available online, if this is a problem please contact us. In the future we plan on supporting offline installs.
+Offline installation is recommended for new user first time installs.
 
 # Licensing Options
 
-As detailed in the main readme, the environment variable `CCDC_LICENSING_CONFIGURATION` needs to be set in the `.env` file. For best performance we recommend that this is set to use our standard node-locked licensing using this format (where `123456-123456-123456-123456-123456-123456` should be your node-locked licence activation key):
+The environment variable `CCDC_LICENSING_CONFIGURATION` needs to be set in the `.env file`. This will normally happen automatically when you enter your licence key at install time. You may also need to edit it after installation, for example if your licence key has changed.
 
-```sh
-CCDC_LICENSING_CONFIGURATION=la-code;123456-123456-123456-123456-123456-123456;
-```
+For best performance we recommend that this variable is set to use our standard node-locked licensing using this format (where 123456-123456-123456-123456-123456-123456 should be your node-locked licence activation key):
 
-It is also possible to connect to your own local licence server
+```CCDC_LICENSING_CONFIGURATION=la-code;123456-123456-123456-123456-123456-123456;```
 
-```sh
-CCDC_LICENSING_CONFIGURATION=lf-server;http://myserver:1234
-```
+It is also possible to connect to your own local licence server:
+
+```CCDC_LICENSING_CONFIGURATION=lf-server;http://myserver:1234```
 
 More details on the options available with the `CCDC_LICENSING_CONFIGURATION` environment variable can be found in the Installation Notes for the latest CSD Portfolio release in the [Documentation section of the CCDC website](https://www.ccdc.cam.ac.uk/support-and-resources/documentation-and-resources/).
 
@@ -36,7 +34,9 @@ docker compose images
 
 ## Rollback in case of Update failure
 
-If an update fails and you need to revert to the previous working version, follow the instructions in the [Updates](https://github.com/ccdc-opensource/on-site-webcsd#updates) section with the `<specific release tag>` set to the previous version.
+If an update fails and you need to revert to the previous working version, follow the instructions in the [Updates](https://github.com/ccdc-opensource/on-site-webcsd#updates) section with the `<specific release tag>` set to the previous version. 
+
+With the new installer included as part of the 4.3 release, the repo will only have access to the latest version; an offline installer of a previous release will be required to rollback a failed update.
 
 ## Viewing logs
 
@@ -54,9 +54,9 @@ docker compose ps
 
 For more information see the Docker documentation: https://docs.docker.com/engine/reference/commandline/logs/
 
-## Testing connectivity to the postgres server
+## Testing connectivity to the Postgres server
 
-To test whether your WebCSD server can connect to your postgres server, run the following on the docker host.
+To test whether your WebCSD server can connect to your Postgres server, run the following on the docker host.
 
 ```sh
 # Pull postgres image
