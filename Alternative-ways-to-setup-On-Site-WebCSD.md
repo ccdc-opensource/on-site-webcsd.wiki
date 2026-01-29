@@ -1,3 +1,31 @@
+# Running the On-Site WebCSD installer from the command line
+
+If installing On-Site WebCSD on a headless system you can run the installer non-interactively from the command line. There are two approaches to this.
+
+1. Specify parameters on the command line. Everything in angle brackets must be replaced by your own details (and the angle brackets removed), and publicURI must resolve to your Docker host.
+
+```.\OnSiteInstaller.exe --accept-licenses --confirm-command install --root <installation directory> csdDatabase="csd-database" identityDatabase="csd-identity" licenseKey=<activation key> publicURI=https://<hostname>:<port> databaseDumpFile=<path to database dump file> sslCertLoc=<path to pfx cert file>```
+
+2. Create a .env file and copy it into your installation directory. As above, replace everything in angle brackets.
+
+```
+SSL_CERT_LOC=<path to pfx cert file>                   
+CCDC_LICENSING_CONFIGURATION=la-code;<activation key>;                   
+PUBLIC_URI=https://<hostname>                   
+PLATFORM_PORT=<port>                 
+POSTGRES_DUMP_LOC=<path to database dump file>             
+POSTGRES_DB=csd-database            
+POSTGRES_PORT=5432           
+POSTGRES_USER=postgres          
+POSTGRES_PASSWORD=<test123>         
+DB_CONNECTIONSTRING=Server=csd-database;Port=5432;User Id=postgres;Password=<test123>;        
+CSD_DATABASE=csd-database                 
+IDENTITY_DATABASE=csd-identity  
+```
+
+Now you can use a shorter command (answer Yes to the initial “Do you want to continue?” question).
+
+```.\OnSiteInstaller.exe --accept-licenses --confirm-command install --root <installation directory>```
 # Storing the docker images in your local repository
 If you want to store the docker images in your own repository follow the below steps:
 
