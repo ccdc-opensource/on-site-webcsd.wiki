@@ -34,8 +34,6 @@ docker compose images
 
 ## Rollback in case of Update failure
 
-If an update fails and you need to revert to the previous working version, follow the instructions in the [Updates](https://github.com/ccdc-opensource/on-site-webcsd#updates) section with the `<specific release tag>` set to the previous version. 
-
 With the new installer included as part of the 4.3 release, the repo will only have access to the latest version; an offline installer of a previous release will be required to rollback a failed update.
 
 ## Viewing logs
@@ -54,7 +52,7 @@ docker compose ps
 
 For more information see the Docker documentation: https://docs.docker.com/engine/reference/commandline/logs/
 
-## Testing connectivity to the Postgres server
+## Testing connectivity to a self-hosted Postgres server
 
 To test whether your WebCSD server can connect to your Postgres server, run the following on the docker host.
 
@@ -84,7 +82,7 @@ If you receive an error like
 
 `ERROR: pull access denied for //ccdcrepository.azurecr.io/onsite/csd-database, repository does not exist or may require 'docker login': denied: requested access to the resource is denied"`
 
-but the docker login command was successful then it is likely that you are using the _main_ branch rather than a _release_. Please ensure you use the latest official release from https://github.com/ccdc-opensource/on-site-webcsd/releases.
+but the docker login command was successful then it is likely that you are using the _main_ branch rather than a _release_. Please ensure you use the latest official release from <https://github.com/ccdc-opensource/on-site-webcsd/releases>.
 
 If you are unable to pull the public RabbitMQ image, you may be using an old version of Docker.
 
