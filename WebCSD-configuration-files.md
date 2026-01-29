@@ -12,10 +12,13 @@ Configuration files other than the main file may be renamed, particularly those 
 
 * If using in-house databases without CSP, edit and include `docker-compose.sample-onsite-only-db-config.yml`.
 * If using in-house databases with CSP, edit and include `docker-compose.sample-csd-theory-db-config.yml`.
-* If using Macromolecule Hub, include `docker-compose.macromolecule-hub.yml` (do not edit it).
 
 # Files relating to user access control
 
 * For SSO (single sign-on), edit and include `docker-compose.sample-enable-sso.yml`.
 * For LDAP, also edit and include `docker-compose.sample.ldap.yml`.
-* To disable the user access control, include `docker-compose.disable-user-access.yml` (do not edit it).
+
+## Changes from the 4.3.0 release
+
+* For earlier versions of the On-Site platform it was possible to disable all user access control. This ability has now been removed due to additional 
+functionality granted to users with administrator rights. 
