@@ -60,7 +60,18 @@ Clicking on About This Service in the footer or accessing /access-structures-inf
 **PLEASE NOTE:** The content of these pages is rendered by the site as is, without encoding or validation. Any embedded scripts in HomeHeader.html or Information.html will run. It is the site administrator's responsibility to ensure that these pages are properly secured.
 
 # Associated Structure Links Configuration
-On-Site WebCSD can be configured to display links associated with a structure, e.g DOI links or File links. To do this you will need a CSV file containing structures with their associated data and any files you may want to download. The CSV file is used by webcsdbackend and should configured in the environment section by adding the following line to the environment section under webcsdbackend in your in-house database yml file:
+
+On-Site WebCSD can be configured to display links associated with a structure, e.g DOI links or File links. To do this you will need a CSV file containing structures with their associated data and any files you may want to download, with a separate CSV file for each database hosted on the server. 
+
+The CSV file should have three headers - Identifier,Key,Value. The Identifier refers to the database identifier for the individual structure in the database. The Key is `StructureLink` - other keys have been used in previous version of the On-Site platform but are no longer used. The value is the link required e.g. DOI links or File links. 
+
+:information_source: **The following information refers to the 4.3.0 release**
+
+Users with admin rights can upload the CSV file directly via the **Manage databases** plugin. Each database has a 'three dots' button that links to the **Import additional data** page. From this page the CSV file can be uploaded.
+
+:information_source: **The following information refers to the 4.2.1 release**
+
+The CSV file is used by webcsdbackend and should configured in the environment section by adding the following line to the environment section under webcsdbackend in your in-house database yml file:
 
 ```
 services:
