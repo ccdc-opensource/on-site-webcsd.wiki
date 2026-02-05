@@ -232,12 +232,5 @@ You can now proceed to login.
 ### Disabled Local Authentication
 Your site admin, based on company policy, may decide to restrict users to sign in to the application using only SSO, and hence can disable the option to sign in locally with a username and password.
 
-### Form based registration
-**Administrators can setup user accounts in bulk so that users do not have to do this individually.**
-
-To create accounts, users need to register for an account if an admin has not created it using the bulk creation process.
-
-Users can then log in and access databases based on their roles.
-
 # Changes from the 4.3.0 release
 For earlier versions of the On-Site platform it was possible to disable all user access control. This ability has now been removed due to additional functionality granted to users with administrator rights.
