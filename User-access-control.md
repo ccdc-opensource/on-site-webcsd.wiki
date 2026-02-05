@@ -26,11 +26,7 @@ To make it easier to grant access rights to users, the Manage groups plugin allo
 
 Having admin rights gives the ability to add, update or delete any in-house databases from the Manage databases plugin. To grant access to other users, the Database management plugin contains the option to add groups to each database (using the padlock icon next to the database). All users are automatically included in an 'Everyone' group; should user-level access control not be required, ensure each database has this group selected. Alternatively, different user groups can be selected on a per-database level, allowing the ability to control access to all structures. 
 
-## Single sign on
-
-Below are instructions for setting up single sign-on using various providers, how to use single sign-on in On-Site Lattice and WebCSD, and how to create and link accounts using single sign-on.
-
-Whether SSO or form-based registration is in use, the first user to register will automatically be assigned the Admin role.
+**The User management instructions below refer to the earlier 4.2.1 release**
 
 ## User management (Admin)
 1. Navigate to the User Admin section via WebCSD or the New Lattice Platform.
@@ -112,6 +108,9 @@ Yes, populate the CSV file with the users Email address and their respective upd
  
 
 # Setting up single sign-on (Admin)
+
+**These instructions apply to both the 4.3.0 and 4.2.1 releases**
+
 ## Prerequisites
 To Enable SSO for On-Site users, site admin must first register an application with a preferred OpenID Connect identity provider, and obtain these open id access credentials: Client id, Client secret, Authority and CallbackPath. The following sub-sections provide guidelines on how to register an application with major identity providers such as Microsoft - Azure Active Directory (AAD), Google and LDAP providers such as Windows server Active Directory.
 
