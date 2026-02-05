@@ -1,6 +1,6 @@
 # Overview
 
-**These instructions relate to the current 4.3.0 release**
+:information_source: **These instructions relate to the current 4.3.0 release**
 
 To create accounts users have two options
 1. Using single sign-on.
