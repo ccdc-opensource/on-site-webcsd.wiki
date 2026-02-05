@@ -30,7 +30,7 @@ Having admin rights gives the ability to add, update or delete any in-house data
 
 Below are instructions for setting up single sign-on using various providers, how to use single sign-on in On-Site Lattice and WebCSD, and how to create and link accounts using single sign-on.
 
-Whether SSO or form-based registration is in use, the first user to register will automatically be assigned the Admin role. This allows them to configure and assign roles via a GUI. Each role can have access to different databases.
+Whether SSO or form-based registration is in use, the first user to register will automatically be assigned the Admin role.
 
 ## User management (Admin)
 1. Navigate to the User Admin section via WebCSD or the New Lattice Platform.
