@@ -26,6 +26,7 @@ To make it easier to grant access rights to users, the Manage groups plugin allo
 
 Having admin rights gives the ability to add, update or delete any in-house databases from the Manage databases plugin. To grant access to other users, the Database management plugin contains the option to add groups to each database (using the padlock icon next to the database). All users are automatically included in an 'Everyone' group; should user-level access control not be required, ensure each database has this group selected. Alternatively, different user groups can be selected on a per-database level, allowing the ability to control access to all structures. 
 
+
 :information_source: **The User management instructions below refer to the earlier 4.2.1 release**
 
 ## User management (Admin)
