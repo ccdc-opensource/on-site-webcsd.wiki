@@ -1,15 +1,31 @@
 # Overview
+
+**These instructions relate to the current 4.3.0 release**
+
 To create accounts users have two options
 1. Using single sign-on.
 2. Using form based registration.
 
-The first user to register will be set as the admin, there is no limit on the number of admin accounts. To be able to see in-house databases as an admin you will need to add the databases to the admin role. By default all users including admin start with no access to any in-house databases.
+The first user to register will be set as the admin and they have the ability to grant admin rights to other users; there is no limit on the number of admin accounts allowed. 
 
-The admin accounts will have access to the user admin section in the account dropdown in the top right of On-Site WebCSD, or the Lattice platform.
+Users with administrator rights will have the ability to see functionality in the **Settings** section: Manage users, Manage groups and Manage databases. Users without these rights will only see options for searching databases in the **WebCSD** section: Simple Search and CSD-Theory Web (if applicable).
 
-**Administrators can do a bulk user creation or update.**
+By default all non-admin users start with _no_ access to any in-house databases; by contrast users with admin rights are able to see all databases.
 
-From the user admin sections, you can manage users, roles and view the databases in On-Site WebCSD.
+## Use of the Manage users plugin
+
+The Manage Users plugin gives the ability to reset a password, grant administrator rights or delete the user from the system
+
+## Use of the Manage groups plugin
+
+To make it easier to grant access rights to users, the Manage groups plugin allows an administrator to add many individual users to a single group. Access to in-house databases is then granted to this group of users, rather than having to assign permissions individually. A new group can be created by selecting the **Add new group** button, at which point there are options to give a group name and description. Users can then be added or removed from this group by selecting it in the Manage groups plugin in future.
+
+## Access control to in-house databases
+
+Having admin rights gives the ability to add, update or delete any in-house databases from the Manage databases plugin. To grant access to other users, the Database management plugin contains the option to add groups to each database (using the padlock icon next to the database). All users are automatically included in an 'Everyone' group; should user-level access control not be required, ensure each database has this group selected. Alternatively, different user groups can be selected on a per-database level, allowing the ability to control access to all structures. 
+
+
+## Single sign on
 
 Below are instructions for setting up single sign-on using various providers, how to use single sign-on in On-Site Lattice and WebCSD, and how to create and link accounts using single sign-on.
 
