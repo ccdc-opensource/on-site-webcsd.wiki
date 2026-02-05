@@ -10,7 +10,9 @@ The first user to register will be set as the admin and they have the ability to
 
 Users with administrator rights will have the ability to see functionality in the **Settings** section: Manage users, Manage groups and Manage databases. Users without these rights will only see options for searching databases in the **WebCSD** section: Simple Search and CSD-Theory Web (if applicable).
 
-By default all non-admin users start with _no_ access to any in-house databases; by contrast users with admin rights are able to see all databases.
+By default all non-admin users start with _no_ access to any in-house databases but will be able to see and search the CSD; by contrast users with admin rights are able to see all databases. Users who are not logged in cannot access any databases.
+
+Note: Users will be required to log in to WebCSD by clicking the **Sign In** button at the top-right of the WebCSD page after they have logged in to the initial Lattice home page. This second log in will not require the user to re-add their username and password, but by clicking the Sign In button, the users credentials are passed to the WebCSD search engine.
 
 ## Use of the Manage users plugin
 
@@ -24,16 +26,9 @@ To make it easier to grant access rights to users, the Manage groups plugin allo
 
 Having admin rights gives the ability to add, update or delete any in-house databases from the Manage databases plugin. To grant access to other users, the Database management plugin contains the option to add groups to each database (using the padlock icon next to the database). All users are automatically included in an 'Everyone' group; should user-level access control not be required, ensure each database has this group selected. Alternatively, different user groups can be selected on a per-database level, allowing the ability to control access to all structures. 
 
-
 ## Single sign on
 
 Below are instructions for setting up single sign-on using various providers, how to use single sign-on in On-Site Lattice and WebCSD, and how to create and link accounts using single sign-on.
-
-## Default database access
-
-Users who are not logged in cannot access any databases.
-
-Logged in users including admin users can only access the CSD by default.
 
 Whether SSO or form-based registration is in use, the first user to register will automatically be assigned the Admin role. This allows them to configure and assign roles via a GUI. Each role can have access to different databases.
 
