@@ -115,7 +115,7 @@ Yes, populate the CSV file with the users Email address and their respective upd
 ## Prerequisites
 To Enable SSO for On-Site users, site admin must first register an application with a preferred OpenID Connect identity provider, and obtain these open id access credentials: Client id, Client secret, Authority and CallbackPath. The following sub-sections provide guidelines on how to register an application with major identity providers such as Microsoft - Azure Active Directory (AAD), Google and LDAP providers such as Windows server Active Directory.
 
-**To use OpenID Connect (SSO), SSL must be enabled please see information [here](https://github.com/ccdc-opensource/on-site-webcsd/wiki/Configuring-SSL)for how to set that up.**
+**To use OpenID Connect (SSO), SSL must be enabled please see information [here](https://github.com/ccdc-opensource/on-site-webcsd/wiki/Configuring-SSL) for how to set that up.**
 
 ## Azure Active Directory (AAD)
 * Sign in to the [Azure portal](https://portal.azure.com/).
