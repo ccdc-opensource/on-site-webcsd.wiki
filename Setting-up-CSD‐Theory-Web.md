@@ -1,3 +1,5 @@
+⚠️ **Note: The 4.3.0 release does not support CSD-Theory Web**
+
 # Setting up CSD-Theory Web
 
 This section of the wiki contains information on the setup options for CSD-Theory Web. CSD-Theory Web requires two databases:
