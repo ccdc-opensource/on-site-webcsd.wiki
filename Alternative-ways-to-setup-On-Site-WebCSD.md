@@ -4,9 +4,15 @@ If installing On-Site WebCSD on a headless system you can run the installer non-
 
 1. Specify parameters on the command line. Everything in angle brackets must be replaced by your own details (and the angle brackets removed), and publicURI must resolve to your Docker host.
 
-```.\OnSiteInstaller.exe --accept-licenses --confirm-command install --root <installation directory> csdDatabase="csd-database" identityDatabase="csd-identity" licenseKey=<activation key> publicURI=https://<hostname>:<port> databaseDumpFile=<path to database dump file> sslCertLoc=<path to pfx cert file>```
+```sh
+# Install with automatic database server configuration (recommended)
+OnSiteInstallerExecutable --accept-licenses --confirm-command install --root "<installation directory>" licenseKey="<activation key>" publicURI="https://<hostname>:<port>" port="<port>" databaseDumpFile="<path to database dump file>" sslCertLoc="<path to pfx cert file>" certPw="<pfx file password>"
 
-2. Create a .env file and copy it into your installation directory. As above, replace everything in angle brackets.
+# Install an connect to a pre-existing database server
+OnSiteInstallerExecutable --accept-licenses --confirm-command install --root "<installation directory>" licenseKey="<activation key>" publicURI="https://<hostname>:<port>" port="<port>" csdDatabase="csd-database-only-development" identityDatabase="csd-identity-onsite-release-2" sslCertLoc="<path to pfx cert file>" certPw="<pfx file password>" dbConnString="Server:<database server name>;Port:<database server port e.g 5432>;User Id:<database user>;Password:<database password>;"
+```
+
+2. Create a .env file and copy it into your installation directory. As above, replace everything in angle brackets (Connecting to a pre-existing database server only).
 
 ```
 SSL_CERT_LOC=<path to pfx cert file>                   
@@ -25,7 +31,21 @@ IDENTITY_DATABASE=csd-identity
 
 Now you can use a shorter command (answer Yes to the initial “Do you want to continue?” question).
 
-```.\OnSiteInstaller.exe --accept-licenses --confirm-command install --root <installation directory>```
+```sh
+.\OnSiteInstaller.exe --accept-licenses --confirm-command install --root <installation directory>
+```
+
+# Updating with the maintenance tool
+
+The maintenance tool can be run non-interactively from the command line too.
+
+```sh
+# To uninstall
+maintenancetool purge
+
+# To upgrade (ensure in-house database have been exported and if using the installer setup postgres server that the database dump file has been replaced with the update in the same location originally specified - can be found in docker-compose.postgres.yml)
+maintenancetool update
+```
 
 # Storing the docker images in your local repository
 If you want to store the docker images in your own repository follow the below steps:
@@ -34,15 +54,21 @@ If you want to store the docker images in your own repository follow the below s
 
 2. Run the below command to download the docker images
 
-```docker compose pull```
+```sh
+docker compose pull
+```
 
 3. For each docker image run "docker tag <oldrepo/service:version> <newrepo/service:version>" e.g.
 
-```docker tag ccdcrepository.azurecr.io/webcsd:0.1.6  my.internal.registry/webcsd:0.1.6```
+```sh
+docker tag ccdcrepository.azurecr.io/webcsd:0.1.6  my.internal.registry/webcsd:0.1.6
+```
 
 4. Run "docker push <newrepo/service:version>" e.g.
 
-```docker push my.internal.registry/webcsd:0.1.6```
+```sh
+docker push my.internal.registry/webcsd:0.1.6
+```
 
 5. Create a new docker-compose file to keep your image overrides separate and avoid them being reverted in updates e.g. "docker-compose.service-config.yml". The file will need to contain the new image location for each service copied into a new location. e.g.
 
@@ -62,7 +88,9 @@ etc
 
 6. Include the new file in the startup command, so if you are also using local database configurations the command will be:
 
-```docker compose -f docker-compose.yml -f docker-compose.db-config.yml -f docker-compose.service-config.yml up -d```
+```sh
+docker compose -f docker-compose.yml -f docker-compose.db-config.yml -f docker-compose.service-config.yml up -d
+```
 
 Please note that process will need to be repeated to copy further updates to your local repository.
 
