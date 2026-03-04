@@ -6,10 +6,10 @@ If installing On-Site WebCSD on a headless system you can run the installer non-
 
 ```sh
 # Install with automatic database server configuration (recommended)
-OnSiteInstallerExecutable --accept-licenses --confirm-command install --root "<installation directory>" licenseKey="<activation key>" publicURI="https://<hostname>:<port>" port="<port>" databaseDumpFile="<path to database dump file>" sslCertLoc="<path to pfx cert file>" certPw="<pfx file password>"
+./OnSiteInstallerExecutable --accept-licenses --confirm-command install --root "<installation directory>" licenseKey="<activation key>" publicURI="https://<hostname>:<port>" port="<port>" databaseDumpFile="<path to database dump file>" sslCertLoc="<path to pfx cert file>" certPw="<pfx file password>"
 
 # Install an connect to a pre-existing database server
-OnSiteInstallerExecutable --accept-licenses --confirm-command install --root "<installation directory>" licenseKey="<activation key>" publicURI="https://<hostname>:<port>" port="<port>" csdDatabase="csd-database-only-development" identityDatabase="csd-identity-onsite-release-2" sslCertLoc="<path to pfx cert file>" certPw="<pfx file password>" dbConnString="Server:<database server name>;Port:<database server port e.g 5432>;User Id:<database user>;Password:<database password>;"
+./OnSiteInstallerExecutable --accept-licenses --confirm-command install --root "<installation directory>" licenseKey="<activation key>" publicURI="https://<hostname>:<port>" port="<port>" csdDatabase="csd-database-only-development" identityDatabase="csd-identity-onsite-release-2" sslCertLoc="<path to pfx cert file>" certPw="<pfx file password>" dbConnString="Server:<database server name>;Port:<database server port e.g 5432>;User Id:<database user>;Password:<database password>;"
 ```
 
 2. Create a .env file and copy it into your installation directory. As above, replace everything in angle brackets (Connecting to a pre-existing database server only).
@@ -32,7 +32,7 @@ IDENTITY_DATABASE=csd-identity
 Now you can use a shorter command (answer Yes to the initial “Do you want to continue?” question).
 
 ```sh
-.\OnSiteInstaller.exe --accept-licenses --confirm-command install --root <installation directory>
+./OnSiteInstallerExecutable --accept-licenses --confirm-command install --root <installation directory>
 ```
 
 # Updating with the maintenance tool
@@ -41,10 +41,10 @@ The maintenance tool can be run non-interactively from the command line too.
 
 ```sh
 # To uninstall
-maintenancetool purge
+./maintenancetool purge
 
 # To upgrade (ensure in-house database have been exported and if using the installer setup postgres server that the database dump file has been replaced with the update in the same location originally specified - can be found in docker-compose.postgres.yml)
-maintenancetool update
+./maintenancetool update
 ```
 
 # Storing the docker images in your local repository
