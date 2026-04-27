@@ -50,6 +50,14 @@ For a list of containers, use the following command:
 docker compose ps
 ```
 
+Support may ask for the full set of logs to be sent when attending a ticket, use the following command:
+
+```sh
+# collect logs creates tar.gz file which can be sent to support.
+cd <installation directory>
+./collect_logs.sh
+```
+
 For more information see the Docker documentation: https://docs.docker.com/engine/reference/commandline/logs/
 
 ## Testing connectivity to a self-hosted Postgres server
