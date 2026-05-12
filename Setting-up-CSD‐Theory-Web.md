@@ -21,7 +21,7 @@ We have provided both a CSPDatabase.db and CSPLandscape.csdsqlx with an example 
 ### Adding an example CSD-Theory database to the Server
 
 * Ensure you have copied the sample [CSPDatabase.db](https://github.com/ccdc-opensource/on-site-webcsd/blob/main/sample-data/CSPDatabase.db) and [CSPLandscape.csdsqlx](https://github.com/ccdc-opensource/on-site-webcsd/blob/main/sample-data/CSPLandscape.csdsqlx) from the `/sample-data/` to your `/csd-theory/` folder.
-* Containers run as the ccdc user, so ensure the folder and associated files are owned by the ccdc user. Run `sudo chown ccdc:ccdc` on the folder or database files which the server will edit when the ingestion script is run.
+* Containers run as the ccdc user, so ensure the folder and associated files are owned by the ccdc user. Run e.g. `sudo chown -R ccdc:ccdc csd-theory` on the folder, and also database files which the server will edit when the ingestion script is run.
 * The WebCSD server should be restarted for the new database to become searchable by users.
 
 ### Creating or Updating a CSD-Theory Landscape Database
