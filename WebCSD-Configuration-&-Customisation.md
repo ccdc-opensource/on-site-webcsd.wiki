@@ -65,6 +65,8 @@ On-Site WebCSD can be configured to display links associated with a structure, e
 
 The CSV file should have three headers - Identifier,Key,Value. The Identifier refers to the database identifier for the individual structure in the database. The Key is `StructureLink` - other keys have been used in previous version of the On-Site platform but are no longer used. The value is the link required e.g. DOI links or File links. 
 
+Note: URL links require a full path including both a root domain and page to resolve correctly. For example, a link to `https://www.ccdc.cam.ac.uk/support-and-resources/` will resolve correctly, whereas a link to just the root domain `https://www.ccdc.cam.ac.uk/` will not.
+
 :information_source: **The following information refers to the 4.3.0 release**
 
 Users with admin rights can upload the CSV file directly via the **Manage databases** plugin. Each database has a 'three dots' button that links to the **Import additional data** page. From this page the CSV file can be uploaded.
