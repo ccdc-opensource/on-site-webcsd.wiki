@@ -1,5 +1,7 @@
 ⚠️ **Note: The 4.3.0 release does not support CSD-Theory Web**
 
+⚠️ **Note: Restricting access to the CSD-Theory database is not possible with the 4.3.1 release. All users with an account will have the option to search the CSP landscapes.**
+
 ℹ️ Ensure that your licence has the CSD-Theory feature enabled. If this is not the case, please contact our support team at [support@ccdc.cam.ac.uk](mailto:support@ccdc.cam.ac.uk) who will be happy to assist you. Once an updated licence is available, if necessary update the licence in the installation using the instructions on [changing licence keys](https://github.com/ccdc-opensource/on-site-webcsd/blob/main/README.md#changing-license-keys)
 
 # Setting up CSD-Theory Web
@@ -16,15 +18,17 @@ We have provided both a CSPDatabase.db and CSPLandscape.csdsqlx with an example 
 
 ## Adding the CSD-Theory Landscape Database
 
-### Adding a CSD-Theory Metadata database (CSPDatabase.db) to the Server
+### Adding an example CSD-Theory database to the Server
 
-* Ensure you have copied the sample `CSPDatabase.db` from the `/sample-data/` to your `/csd-data/` folder and ensure the name is `CSPDatabase.db`.
-* Containers run as the ccdc user, so run `sudo chown ccdc:ccdc` on the `CSPDatabase.db` file which the server will edit when the ingestion script is run.
-* The WebCSD server must be running when you run the ingestion script.
+* Ensure you have copied the sample [CSPDatabase.db](https://github.com/ccdc-opensource/on-site-webcsd/blob/main/sample-data/CSPDatabase.db) and [CSPLandscape.csdsqlx](https://github.com/ccdc-opensource/on-site-webcsd/blob/main/sample-data/CSPLandscape.csdsqlx) from the `/sample-data/` to your `/csd-theory/` folder.
+* Containers run as the ccdc user, so ensure the folder and associated files are owned by the ccdc user. Run `sudo chown ccdc:ccdc` on the folder or database files which the server will edit when the ingestion script is run.
+* The WebCSD server should be restarted for the new database to become searchable by users.
 
 ### Creating or Updating a CSD-Theory Landscape Database
 
 To create or update a CSD-Theory Landscape Database, you will need the Python Utilities. These can be downloaded from the [CCDC Downloads page](https://www.ccdc.cam.ac.uk/support-and-resources/downloads/) under CSD Python API > Python CSD Python API Utilities, or by filling in the form to [request download links](https://www.ccdc.cam.ac.uk/support-and-resources/csdsdownloads/).
+
+⚠️ Note it is not currently possible to run the scripts if using a self-signed SSL
 
 Relevant scripts can be found under ccdc > utilities > csp.
 
@@ -50,11 +54,13 @@ Import a folder of CIFs into a new database called "NewDatabase.csdsqlx" at <htt
 
 ### Adding the CSD-Theory Landscape Database to the Server
 
-The CSD-Theory Landscape database needs to be added to the `/csd-data/` folder.
+The CSD-Theory Landscape database needs to be added to the `/csd-theory/` folder.
 
-If you are copying the database via an SCP command to transfer the file between a local host and a remote host, you may need to run chown on the `/csd-data/` folder to change it to the owner who is running SCP, such as onsiteadmin. 
+If you are copying the database via an SCP command to transfer the file between a local host and a remote host, you may need to run chown on the `/csd-theory/` folder to change it to the owner who is running SCP, such as onsiteadmin. 
 
-Ensure once the SCP command or ingestion script run is complete, you change the owner of `/csd-data/` and all databases inside back to ccdc. The user "ccdc" must have read access to any in-house or CSP databases, as indicated in [link](https://github.com/ccdc-opensource/on-site-webcsd#installation).
+Ensure once the SCP command or ingestion script run is complete, you change the owner of `/csd-theory/` and all databases inside back to ccdc. The user "ccdc" must have read access to the CSP databases, as indicated in [link](https://github.com/ccdc-opensource/on-site-webcsd#installation).
+
+ℹ️ The following section applies only to versions 4.2.1 and earlier:
 
 ### Mapping to the databases in docker-compose.database.yml
 
@@ -123,3 +129,13 @@ You can remove a landscape by running the following Python script.
 ```python delete_csp_landscape.py http://my.landscape.server:12345/ wonder_drug.csdsqlx wonder_drug```
 
 More information on this script can be found in the CSD Python API documentation.
+
+## Structure links
+
+Additionally, it is possible to add links from theoretical structures to another web server. To do this create a CSV file named `StructureLinks.csv` with the following column headings, and as many rows as you have links
+
+| Identifier | Key |  Value |
+|---|---|---|
+| structure identifier of a CSP landscape structure in the CSPLandscape.csdsqlx file | StructureLink | Any URL or file path |
+
+Copy `StructureLinks.csv` into the `csd-theory` folder and restart the server.
