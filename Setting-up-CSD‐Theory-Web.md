@@ -1,5 +1,7 @@
 ⚠️ **Note: The 4.3.0 release does not support CSD-Theory Web**
 
+ℹ️ Ensure that your licence has the CSD-Theory feature enabled. If this is not the case, please contact our support team at [support@ccdc.cam.ac.uk](mailto:support@ccdc.cam.ac.uk) who will be happy to assist you. Once an updated licence is available, if necessary update the licence in the installation using the instructions on [changing licence keys](https://github.com/ccdc-opensource/on-site-webcsd/blob/main/README.md#changing-license-keys)
+
 # Setting up CSD-Theory Web
 
 This section of the wiki contains information on the setup options for CSD-Theory Web. CSD-Theory Web requires two databases:
