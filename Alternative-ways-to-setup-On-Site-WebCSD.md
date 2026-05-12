@@ -35,7 +35,7 @@ Now you can use a shorter command (answer Yes to the initial “Do you want to c
 ./OnSiteInstallerExecutable --accept-licenses --confirm-command install --root <installation directory>
 ```
 
-# Updating with the maintenance tool
+## Using the maintenance tool
 
 The maintenance tool can be run non-interactively from the command line too.
 
