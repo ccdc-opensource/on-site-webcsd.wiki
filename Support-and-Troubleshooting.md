@@ -96,3 +96,8 @@ If you are unable to pull the public RabbitMQ image, you may be using an old ver
 
 * To check your docker version type `docker version`
 * To install the latest version of docker see [the Docker documentation](https://docs.docker.com/engine/install/#server)
+
+## I am prompted to enter a licence key when accessing the Lattice GUI
+
+The licence key should now only need to be entered via the installer or edits to the server configuration - see [changing licence keys](https://github.com/ccdc-opensource/on-site-webcsd#changing-license-keys). If the front-end GUI is prompting for a licence key, this means the details 
+entered in the back-end configuration are invalid and must be updated as described in the linked page.
