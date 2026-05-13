@@ -113,3 +113,16 @@ cd INSTALLDIR
 docker compose -f docker-compose.yml -f docker-compose.ssl.yml docker-compose.insecure-configuration.yml down
 docker compose -f docker-compose.yml -f docker-compose.ssl.yml docker-compose.insecure-configuration.yml up -d
 ```
+
+## Viewing charts in CSD-Theory gives a 'WebGL is not supported by your browser' message
+
+This issue can be resolved by changing browser settings. 
+
+For Chrome browsers:
+* Go to `chrome://flags`
+* Search for "Override software rendering list", set it to **Enabled** and relaunch
+
+For Firefox:
+* Go to `about:config`
+* Search for `webgl.force-enabled`, and set it to **true**
+* Ensure webgl.disabled is set to **false**
