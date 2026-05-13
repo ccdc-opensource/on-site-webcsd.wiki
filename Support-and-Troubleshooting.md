@@ -101,3 +101,15 @@ If you are unable to pull the public RabbitMQ image, you may be using an old ver
 
 The licence key should now only need to be entered via the installer or edits to the server configuration - see [changing licence keys](https://github.com/ccdc-opensource/on-site-webcsd#changing-license-keys). If the front-end GUI is prompting for a licence key, this means the details 
 entered in the back-end configuration are invalid and must be updated as described in the linked page.
+
+## I get an 'Upload failed' message when trying to upload a CIF
+
+When the On-Site server is first installed there can be situations where there is a name mismatch between a self-signed SSL certificate. This can be resolved by restarting the Docker stack e.g.
+
+```sh
+# Replace `INSTALLDIR` by your WebCSD installation directory
+# Include docker-compose.insecure-configuration.yml if using a self-signed certificate
+cd INSTALLDIR
+docker compose -f docker-compose.yml -f docker-compose.ssl.yml docker-compose.insecure-configuration.yml down
+docker compose -f docker-compose.yml -f docker-compose.ssl.yml docker-compose.insecure-configuration.yml up -d
+```
