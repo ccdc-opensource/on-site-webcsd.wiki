@@ -104,7 +104,7 @@ entered in the back-end configuration are invalid and must be updated as describ
 
 ## I get an 'Upload failed' message when trying to upload a CIF
 
-When the On-Site server is first installed there can be situations where there is a name mismatch between a self-signed SSL certificate. This can be resolved by restarting the Docker stack e.g.
+When the On-Site server is first installed there can be situations where there is a name mismatch between a self-signed SSL certificate and the server ID. This can be resolved by restarting the Docker stack e.g.
 
 ```sh
 # Replace `INSTALLDIR` by your WebCSD installation directory
