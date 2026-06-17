@@ -126,3 +126,16 @@ For Firefox:
 * Go to `about:config`
 * Search for `webgl.force-enabled`, and set it to **true**
 * Ensure webgl.disabled is set to **false**
+
+## I see a 'error:invalid_request' page when trying to log in to Lattice for the first time
+
+Logging in to the On-Site installation for the first time may result in an error page displaying a message similar to:
+
+```sh
+error:invalid_request
+error_description:The specified 'redirect_uri' is not valid for this client application.
+error_uri:https://documentation.openiddict.com/errors/ID2043
+``` 
+
+This is likely to indicate a mismatch between the `PUBLIC_URI` field set in the .env file and the server URL specified in the browser.
+A common cause is specifying the default port `:443` in the PUBLIC_URI field; the port should only be specified if it is non-standard (not the default 443)
