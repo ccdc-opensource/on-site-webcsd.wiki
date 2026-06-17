@@ -127,7 +127,7 @@ For Firefox:
 * Search for `webgl.force-enabled`, and set it to **true**
 * Ensure webgl.disabled is set to **false**
 
-## I see a 'error:invalid_request' page when trying to log in to Lattice for the first time
+## I see an 'error:invalid_request' page when trying to log in to Lattice for the first time
 
 Logging in to the On-Site installation for the first time may result in an error page displaying a message similar to:
 
