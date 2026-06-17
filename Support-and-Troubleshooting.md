@@ -139,3 +139,5 @@ error_uri:https://documentation.openiddict.com/errors/ID2043
 
 This is likely to indicate a mismatch between the `PUBLIC_URI` field set in the .env file and the server URL specified in the browser.
 A common cause is specifying the default port `:443` in the PUBLIC_URI field; the port should only be specified if it is non-standard (not the default 443)
+
+To resolve the issue, first edit the .env file to ensure the PUBLIC_URI is the same as the URL given in the browser. Once the .env file has been updated, restart the docker containers for the change to take effect.
