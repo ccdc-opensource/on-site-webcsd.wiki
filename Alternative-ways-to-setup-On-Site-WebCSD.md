@@ -12,7 +12,7 @@ If installing On-Site WebCSD on a headless system you can run the installer non-
 ./OnSiteInstallerExecutable --accept-licenses --confirm-command install --root "<installation directory>" licenseKey="<activation key>" publicURI="https://<hostname>:<port>" port="<port>" csdDatabase="csd-database-only-development" identityDatabase="csd-identity-onsite-release-2" sslCertLoc="<path to pfx cert file>" certPw="<pfx file password>" dbConnString="Server:<database server name>;Port:<database server port e.g 5432>;User Id:<database user>;Password:<database password>;"
 ```
 
-2. Create a .env file and copy it into your installation directory. As above, replace everything in angle brackets (Connecting to a pre-existing database server only).
+2. Create a .env file and copy it into your installation directory. As above, replace everything in angle brackets. The .env file below is for automatic database server configuration. If self-hosting the postgres server, remove the `POSTGRES_DUMP_LOC` line and change `Server=csd-database` in `DB_CONNECTIONSTRING` to `Server=<postgres_server_name>`.
 
 ```
 SSL_CERT_LOC=<path to pfx cert file>                   
