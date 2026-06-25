@@ -1,3 +1,1 @@
-Welcome to the on-site-webcsd wiki!
-
-The wiki contains information on the setup options for On-Site WebCSD version, user configuration & support.
+For the most up to date information on On-Site WebCSD please see the [README.md](https://github.com/ccdc-opensource/on-site-webcsd/blob/main/README.md) file and [additional documentation in the docs folder](https://github.com/ccdc-opensource/on-site-webcsd/tree/main/docs) which is also linked from README.md.
