@@ -1,1 +1,1 @@
-For the most up to date information on On-Site WebCSD please see the [README.md](https://github.com/ccdc-opensource/on-site-webcsd/blob/main/README.md) file and [additional documentation in the docs folder](https://github.com/ccdc-opensource/on-site-webcsd/tree/main/docs) which is also linked from README.md.
+For the most up to date information on On-Site WebCSD please see the [On-Site WebCSD User Guide](https://www.ccdc.cam.ac.uk/media/on-site-webcsd.pdf).
